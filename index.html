@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>“My Context” Includes You — Global Engineer Week 10</title>
+  <meta name="description" content="Personal AI Agents, Wearables, and Unconsented Others — Global Engineer Week 10 Mid-term Session">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <div id="vp" aria-live="polite">
+    <main id="stage" role="region" aria-label="Presentation Stage"></main>
+  </div>
+
+  <!-- Minimal bottom progress rail -->
+  <div id="progress" aria-hidden="true">
+    <div id="progress-bar"></div>
+  </div>
+
+  <!-- Discreet bottom-right presenter HUD (hidden on ?clean) -->
+  <nav id="hud" aria-label="Slide controls">
+    <button type="button" class="hud-btn" id="btn-prev" title="前へ (←)" aria-label="前のスライド">←</button>
+    <button type="button" class="hud-counter" id="btn-counter" title="一覧を開く (O)">
+      <span id="hud-cur">01</span><span class="hud-sep">/</span><span id="hud-total">18</span>
+    </button>
+    <button type="button" class="hud-btn" id="btn-next" title="次へ (→ / Space)" aria-label="次のスライド">→</button>
+    <span class="hud-div" aria-hidden="true"></span>
+    <button type="button" class="hud-btn hud-text" id="btn-notes" title="発表メモ・出典 (N)">メモ <kbd>N</kbd></button>
+    <button type="button" class="hud-btn hud-text" id="btn-overview" title="スライド一覧 (O)">一覧 <kbd>O</kbd></button>
+    <button type="button" class="hud-btn hud-text" id="btn-fs" title="全画面切替 (F)">全画面 <kbd>F</kbd></button>
+  </nav>
+
+  <!-- Slide-out presenter notes, English script & sources drawer (N) -->
+  <aside id="notes-drawer" class="drawer" aria-hidden="true" aria-label="発表メモと出典">
+    <div class="drawer-head">
+      <div class="drawer-title-group">
+        <span class="drawer-kicker" id="drawer-frame-tag">FRAME 01 / 18</span>
+        <h2 class="drawer-title" id="drawer-frame-title">発表メモ</h2>
+      </div>
+      <button type="button" class="drawer-close" id="btn-drawer-close" title="閉じる (Esc)" aria-label="閉じる">✕</button>
+    </div>
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab is-active" data-tab="note" role="tab" aria-selected="true">このスライド</button>
+      <button type="button" class="drawer-tab" data-tab="script" role="tab" aria-selected="false">冒頭英語</button>
+      <button type="button" class="drawer-tab" data-tab="sources" role="tab" aria-selected="false">全出典</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- 18-frame overview modal (O) -->
+  <div id="overview" class="overview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="スライド一覧">
+    <div class="overview-inner">
+      <div class="overview-head">
+        <div>
+          <div class="overview-kicker">GLOBAL ENGINEER · WEEK 10 MID-TERM</div>
+          <h2 class="overview-title">全18フレーム一覧</h2>
+        </div>
+        <div class="overview-meta">
+          <span class="overview-hint">クリックで移動 · <kbd>Esc</kbd> で閉じる</span>
+          <button type="button" class="drawer-close" id="btn-overview-close" title="閉じる (Esc)" aria-label="一覧を閉じる">✕</button>
+        </div>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Scripts loaded in strict order -->
+  <script src="data/sources-and-notes.js"></script>
+  <script src="graph.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>
