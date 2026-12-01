@@ -44,26 +44,31 @@
   var SCENARIOS = [
     {
       id: 'S1',
+      num: '01',
       title: 'Slack 自動巡回',
       desc: 'ゼミやクラスのSlack発言を、メンバーの1人が個人AIに常時取り込んで記憶・要約する。'
     },
     {
       id: 'S2',
+      num: '02',
       title: 'メール・DM 自動記憶',
       desc: '就活先や友人とのGmail・DMのやり取りを、自分のAIの長期記憶へ自動同期する。'
     },
     {
       id: 'S3',
+      num: '03',
       title: 'カフェで録音ウェアラブル',
       desc: 'カフェで対面する友人が、Plaud NotePin / Muse Charm で会話を録音（個人メモ・非公開限定）。'
     },
     {
       id: 'S4',
+      num: '04',
       title: '電車・キャンパスで眼鏡カメラ',
       desc: '通学電車や大学キャンパスで、Ray-Ban Meta を常時着用する（小さなLED点灯のみ）。'
     },
     {
       id: 'S5',
+      num: '05',
       title: '障害・生活支援の常時AI',
       desc: '視覚・聴覚・記憶の障害支援のため、本人が常時カメラ・録音AIを生活で使用する。'
     }
@@ -73,25 +78,25 @@
     {
       id: 'L1',
       num: '01',
-      title: '見える合図（Notice）',
-      desc: 'Slackの「AI接続中」バッジ強制表示／シャッター音型の物理通知で、記録を不可視にしない。'
+      title: '見える合図',
+      desc: 'Slackの「AI接続中」バッジ強制表示やシャッター音型の物理通知で、記録を不可視にしない。'
     },
     {
       id: 'L2',
       num: '02',
-      title: 'ローカル最小化（Local Filter）',
+      title: 'ローカル最小化',
       desc: 'クラウドへ送る前に、他人の声・名前・私的発言を端末側で自動マスク・破棄する。'
     },
     {
       id: 'L3',
       num: '03',
-      title: '第三者 Opt-out（Appeal）',
+      title: '第三者の拒否権',
       desc: '「俺の発言・顔はAI記憶に入れない」と周囲の他人が宣言・削除要求できる仕組み。'
     },
     {
       id: 'L4',
       num: '04',
-      title: '法・組織ルール（Governance）',
+      title: '法・組織ルール',
       desc: '大学・職場ルールの明文化や、EU型の製品設計レベルでの事前規制・責任配分。'
     }
   ];
@@ -247,68 +252,55 @@
      ======================================================================== */
 
   var FRAMES = [
-    /* Frame 01 — Title */
+    /* Frame 01 — Title (cp-20 centered editorial monument) */
     {
       id: 'f01',
       num: '01',
-      phase: 'Intro',
+      phase: '導入',
       phaseCls: 'p-intro',
-      title: '“My Context” Includes You',
+      title: '「俺のコンテキスト」に、あなたも入っている',
       render: function () {
         return (
-          '<div class="f01-wrap">' +
-            '<div class="kicker" data-in="fade" data-delay="40">GLOBAL ENGINEER · WEEK 10 MID-TERM</div>' +
-            '<div class="f01-hero">' +
-              '<h1 class="f01-title" data-in="rise" data-delay="80">' +
-                '<span class="line">&ldquo;My Context&rdquo;</span>' +
-                '<span class="line">Includes <span class="ul-w">You</span></span>' +
-              '</h1>' +
-              '<p class="f01-sub" data-in="rise" data-delay="180">' +
-                'Personal AI Agents, Wearables, and Unconsented Others' +
-              '</p>' +
-            '</div>' +
-            '<div class="f01-byline" data-in="fade" data-delay="240">' +
-              '<div class="f01-author">' +
-                '<div class="avatar-me sz-56" data-k="node-me">' +
-                  '<img src="assets/mori-icon.jpg" alt="Moriumi Maeda">' +
-                '</div>' +
-                '<div>' +
-                  '<div class="f01-name">Moriumi Maeda</div>' +
-                  '<div class="f01-role">Reitaku University · Faculty of Engineering</div>' +
-                '</div>' +
+          '<div class="frame-center f01-wrap">' +
+            '<h1 class="f01-title" data-in="rise" data-delay="80">' +
+              '<span class="line">「俺のコンテキスト」に、</span>' +
+              '<span class="line"><span class="ul-w">あなたも入っている</span></span>' +
+            '</h1>' +
+            '<p class="f01-sub" data-in="rise" data-delay="170">' +
+              'パーソナルAI・ウェアラブルと「同意していない他人」' +
+            '</p>' +
+            '<div class="f01-byline" data-in="fade" data-delay="250">' +
+              '<div class="avatar-me sz-52" data-k="node-me">' +
+                '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
               '</div>' +
-              '<div class="f01-meta">' +
-                'Global Engineer Mid-term · 2026.12.01<br>' +
-                '30 min session (Intro 10 / Workshop 15 / Reflection 5)' +
-              '</div>' +
+              '<span class="f01-name">前田 守海</span>' +
+              '<span class="f01-dot" aria-hidden="true">·</span>' +
+              '<span class="f01-date">2026.12.01</span>' +
             '</div>' +
           '</div>'
         );
       }
     },
 
-    /* Frame 02 — English Confession */
+    /* Frame 02 — Confession */
     {
       id: 'f02',
       num: '02',
-      phase: 'Intro',
+      phase: '導入',
       phaseCls: 'p-intro',
-      title: 'First, a confession.',
+      title: '最初に白状します。',
       render: function () {
         return (
           '<div class="frame-center f02-wrap">' +
             '<div class="f02-avatar-slot">' +
               '<div class="avatar-me sz-168" data-k="node-me">' +
-                '<img src="assets/mori-icon.jpg" alt="Moriumi Maeda">' +
+                '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
               '</div>' +
             '</div>' +
-            '<p class="f02-lead" data-in="rise" data-delay="110">First, a confession.</p>' +
+            '<p class="f02-lead" data-in="rise" data-delay="110">最初に白状します。</p>' +
             '<h1 class="f02-main" data-in="rise" data-delay="190">' +
-              'I want to give my AI <span class="hl hl-b">everything.</span>' +
+              '自分のAIに、<span class="hl hl-b">生活のすべて</span>を渡したい。' +
             '</h1>' +
-            '<p class="f02-ja" data-in="fade" data-delay="310">' +
-              '最初に白状します。俺は、自分のAIに生活のすべてを渡したい。' +
-            '</p>' +
           '</div>'
         );
       }
@@ -318,9 +310,9 @@
     {
       id: 'f03',
       num: '03',
-      phase: 'Network 1',
+      phase: '構造 1',
       phaseCls: 'p-network',
-      title: 'Step 1: 常駐AIエージェント層',
+      title: '常駐AIエージェント層',
       render: function () {
         return global.NetworkGraph.renderStep(1);
       }
@@ -330,9 +322,9 @@
     {
       id: 'f04',
       num: '04',
-      phase: 'Network 2',
+      phase: '構造 2',
       phaseCls: 'p-network',
-      title: 'Step 2: デジタル全連携（めちゃくちゃ便利）',
+      title: 'デジタル全連携',
       render: function () {
         return global.NetworkGraph.renderStep(2);
       }
@@ -342,9 +334,9 @@
     {
       id: 'f05',
       num: '05',
-      phase: 'Network 3',
+      phase: '構造 3',
       phaseCls: 'p-network',
-      title: 'Step 3: 物理ウェアラブル層（2026）',
+      title: '物理ウェアラブル層',
       render: function () {
         return global.NetworkGraph.renderStep(3);
       }
@@ -354,10 +346,10 @@
     {
       id: 'f06',
       num: '06',
-      phase: 'Inversion',
+      phase: '反転',
       phaseCls: 'p-warn',
       isWarn: true,
-      title: 'Step 4: 赤い反転 — 巻き込まれる他人',
+      title: '同意していない他人',
       render: function () {
         return global.NetworkGraph.renderStep(4);
       }
@@ -367,35 +359,27 @@
     {
       id: 'f07',
       num: '07',
-      phase: 'Structure',
+      phase: '本質',
       phaseCls: 'p-warn',
       title: '「個人データ」は個人だけのものじゃない',
       render: function () {
         return (
-          '<div class="frame-pad">' +
-            '<div class="kicker tone-w" data-in="fade" data-delay="40">THE STRUCTURAL SHIFT</div>' +
-            '<div style="margin:auto 0;">' +
-              '<h1 class="f07-headline" data-in="rise" data-delay="90">' +
+          '<div class="frame-pad f07-pad">' +
+            '<div class="f07-inner">' +
+              '<h1 class="f07-headline" data-in="rise" data-delay="80">' +
                 '「個人データ」は、<br>もう個人だけのものじゃない。' +
               '</h1>' +
               '<div class="f07-contrast">' +
                 '<div class="f07-row" data-in="rise" data-delay="180">' +
-                  '<div class="f07-label">従来 / BEFORE</div>' +
-                  '<div>' +
-                    '<div class="f07-stmt">1人の同意 ＝ 1人のデータ</div>' +
-                    '<div class="f07-en">One person&rsquo;s consent covered one person&rsquo;s data.</div>' +
-                  '</div>' +
+                  '<div class="f07-label">従来</div>' +
+                  '<div class="f07-stmt">1人の同意 ＝ 1人のデータ</div>' +
                 '</div>' +
                 '<div class="f07-row is-now" data-in="rise" data-delay="280">' +
-                  '<div class="f07-label">パーソナルAI / NOW</div>' +
-                  '<div>' +
-                    '<div class="f07-stmt">1人の <span class="hl hl-a">&ldquo;Allow&rdquo;</span> ＝ <span class="hl hl-w">周囲全員のデータ</span>を吸い込む</div>' +
-                    '<div class="f07-en">One &ldquo;Allow&rdquo; click pulls every friend, classmate, and bystander into AI memory.</div>' +
-                  '</div>' +
+                  '<div class="f07-label">いま</div>' +
+                  '<div class="f07-stmt">1人の<span class="hl hl-a">「許可」</span> ＝ <span class="hl hl-w">周囲全員のデータ</span>を吸い込む</div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="kicker" style="opacity:.65" data-in="fade" data-delay="340">CONSENT IS NO LONGER INDIVIDUAL</div>' +
           '</div>'
         );
       }
@@ -405,23 +389,16 @@
     {
       id: 'f08',
       num: '08',
-      phase: 'Question',
+      phase: '問い',
       phaseCls: 'p-global',
-      title: 'Who sets the rules—and who can appeal?',
+      title: 'ルールは誰が決めて、誰が止められる？',
       render: function () {
         return (
           '<div class="frame-center">' +
-            '<div class="kicker tone-b" data-in="fade" data-delay="40">GLOBAL GOVERNANCE QUESTION</div>' +
             '<h1 class="f08-q" data-in="rise" data-delay="100">' +
-              'Who sets the rules&mdash;<br>' +
-              'and who can <span class="ul-w">appeal?</span>' +
+              'ルールは誰が決めて、<br>' +
+              '<span class="ul-w">誰が止められる？</span>' +
             '</h1>' +
-            '<p class="f08-ja" data-in="rise" data-delay="200">' +
-              'じゃあ、ルールは誰が決めて、誰が止められる？' +
-            '</p>' +
-            '<div class="f08-foot" data-in="fade" data-delay="300">' +
-              'US &middot; EU &middot; Japan &mdash; comparing structural backgrounds, not ranking &ldquo;good vs. bad.&rdquo;' +
-            '</div>' +
           '</div>'
         );
       }
@@ -431,41 +408,37 @@
     {
       id: 'f09',
       num: '09',
-      phase: 'Global · US',
+      phase: '米国',
       phaseCls: 'p-global',
-      title: 'US：製品を生む国のねじれ',
+      title: '米国：製品を生む国のねじれ',
       render: function () {
         return (
-          '<div class="frame-pad">' +
+          '<div class="frame-pad reg-frame tone-b">' +
             '<header class="reg-head tone-b" data-in="rise" data-delay="40">' +
               '<div class="reg-title-group">' +
-                '<div class="reg-code tone-b" data-k="reg-us">US</div>' +
-                '<div>' +
-                  '<div class="reg-sub-ja">製品を生む国の「ねじれ」</div>' +
-                  '<div class="reg-sub-en">Where these products are built &mdash; fractured between federal and state law</div>' +
-                '</div>' +
+                '<div class="reg-code tone-b" data-k="reg-us">米国</div>' +
+                '<div class="reg-sub-ja">製品を生む国の「ねじれ」</div>' +
               '</div>' +
-              '<div class="reg-badge">Market-first + Litigation</div>' +
+              '<div class="reg-badge tone-b">市場優先 ＋ 事後訴訟</div>' +
             '</header>' +
             '<div class="reg-grid-2">' +
               '<section class="reg-col" data-in="rise" data-delay="140">' +
-                '<div class="reg-num">01 / TERMS OF SERVICE</div>' +
+                '<div class="reg-num tone-b">01</div>' +
                 '<h2 class="reg-col-title">規約で同意責任を<span class="hl hl-b">ユーザー個人へ丸投げ</span></h2>' +
-                '<p class="reg-body">Plaud Terms などの利用規約は、「周囲の同意取得や各地域の録音法遵守はユーザー本人の責任」と明記している。</p>' +
+                '<p class="reg-body">Plaud などの利用規約は、「周囲の同意取得や各地域の録音法遵守はユーザー本人の責任」と明記している。</p>' +
                 '<p class="reg-body">メーカーはハードとAI体験を急展開し、現場の摩擦と法的リスクは装着者個人が背負う構図。</p>' +
-                '<div class="reg-ref">Source: Plaud Terms of Service / Consumer Wearable ToS</div>' +
+                '<div class="reg-ref">Plaud 利用規約・ウェアラブル各社規約</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="240">' +
-                '<div class="reg-num">02 / FEDERAL vs. STATE SPLIT</div>' +
+                '<div class="reg-num tone-b">02</div>' +
                 '<h2 class="reg-col-title">連邦は一方同意、でも<span class="hl hl-w">本拠地は全当事者同意</span></h2>' +
-                '<p class="reg-body">連邦法および約35+州は「一方当事者同意（One-party）」で自分の会話を録音可能。</p>' +
-                '<p class="reg-body">一方、Meta や OpenAI が拠点を置くカリフォルニア州やイリノイ州など約11〜13州は<strong>全当事者同意（All-party）</strong>が必須。さらに声紋はイリノイ州 <strong>BIPA</strong> の厳格規制対象。</p>' +
-                '<div class="reg-ref">Law: 18 U.S.C. &sect; 2511 / CA Penal Code &sect; 632 / IL BIPA</div>' +
+                '<p class="reg-body">連邦法および35以上の州は「一方当事者同意」で自分の会話を録音できる。</p>' +
+                '<p class="reg-body">一方、Meta や OpenAI が拠点を置くカリフォルニア州やイリノイ州など約11〜13州は<strong>全当事者同意</strong>が必須。声紋もイリノイ州 <strong>BIPA</strong> の厳格規制対象。</p>' +
+                '<div class="reg-ref">米国連邦法 18 U.S.C. &sect; 2511 / CA州刑法632条 / IL州 BIPA</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="320">' +
               '<span>背景：イノベーションを止めず、問題が起きたら州法・集団訴訟で事後争う構造。</span>' +
-              '<span class="mono">01 / 03 REGIONS</span>' +
             '</footer>' +
           '</div>'
         );
@@ -476,45 +449,41 @@
     {
       id: 'f10',
       num: '10',
-      phase: 'Global · EU',
+      phase: 'EU',
       phaseCls: 'p-global',
-      title: 'EU：権利で先に縛る（HmbBfDI 2026）',
+      title: 'EU：権利で先に縛る',
       render: function () {
         return (
-          '<div class="frame-pad">' +
+          '<div class="frame-pad reg-frame tone-a">' +
             '<header class="reg-head tone-a" data-in="rise" data-delay="40">' +
               '<div class="reg-title-group">' +
                 '<div class="reg-code tone-a" data-k="reg-eu">EU</div>' +
-                '<div>' +
-                  '<div class="reg-sub-ja">基本権と GDPR で「入口」から縛る</div>' +
-                  '<div class="reg-sub-en">Rights-first governance before public normalization</div>' +
-                '</div>' +
+                '<div class="reg-sub-ja">基本権と GDPR で「入口」から縛る</div>' +
               '</div>' +
-              '<div class="reg-badge tone-a">HmbBfDI · 2026年9月検証 / 11月チェックリスト</div>' +
+              '<div class="reg-badge tone-a">HmbBfDI · 2026年9月検証 / 11月指針</div>' +
             '</header>' +
             '<div class="reg-grid-3">' +
               '<section class="reg-col" data-in="rise" data-delay="130">' +
-                '<div class="reg-num">01 / LEGAL BASIS</div>' +
+                '<div class="reg-num tone-a">01</div>' +
                 '<h2 class="reg-col-title">公共空間での法的根拠がほぼ無い</h2>' +
                 '<p class="reg-body">ハンブルクデータ保護庁（HmbBfDI）は、公共空間での Ray-Ban Meta 日常利用について、GDPR 上の正当な法的根拠を満たすのは極めて困難と評価。</p>' +
-                '<div class="reg-ref">GDPR Art. 6 (Lawfulness)</div>' +
+                '<div class="reg-ref">GDPR 第6条（処理の適法性）</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="210">' +
-                '<div class="reg-num">02 / CLOUD AI</div>' +
-                '<h2 class="reg-col-title">クラウドAI処理で<span class="hl hl-w">家庭内例外が消滅</span></h2>' +
-                '<p class="reg-body">私的な撮影であっても、クラウドAIへ送信・処理したりSNS等へ公開した時点で、GDPR の家庭内適用除外（Household Exemption）から外れる。</p>' +
-                '<div class="reg-ref">GDPR Art. 2(2)(c) Exemption Limit</div>' +
+                '<div class="reg-num tone-a">02</div>' +
+                '<h2 class="reg-col-title">クラウドAI処理で<br><span class="hl hl-w">家庭内例外が消滅</span></h2>' +
+                '<p class="reg-body">私的な撮影であっても、クラウドAIへ送信・処理したりSNS等へ公開した時点で、GDPR の家庭内例外から外れる。</p>' +
+                '<div class="reg-ref">GDPR 第2条2項(c)（家庭内例外の限界）</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="290">' +
-                '<div class="reg-num">03 / CONTROLLER DUTY</div>' +
+                '<div class="reg-num tone-a">03</div>' +
                 '<h2 class="reg-col-title">小LEDは不十分、<br>装着者も <span class="hl hl-a">データ管理者</span></h2>' +
                 '<p class="reg-body">眼鏡の小さな録画LEDは日光下で周囲から視認しにくく透明性要件を満たさない。装着する個人自身が GDPR 上のデータ管理者責任を負い得る。</p>' +
-                '<div class="reg-ref">HmbBfDI Checklist (Nov 2026)</div>' +
+                '<div class="reg-ref">HmbBfDI チェックリスト（2026年11月）</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="350">' +
               '<span>背景：データ保護を基本的人権と位置づけ、普及より先に透明性と権利保護を求める構造。</span>' +
-              '<span class="mono">02 / 03 REGIONS</span>' +
             '</footer>' +
           '</div>'
         );
@@ -525,41 +494,37 @@
     {
       id: 'f11',
       num: '11',
-      phase: 'Global · JP',
+      phase: '日本',
       phaseCls: 'p-global',
-      title: 'Japan：法は空白、「空気」が効かない',
+      title: '日本：法は空白、「空気」が効かない',
       render: function () {
         return (
-          '<div class="frame-pad">' +
+          '<div class="frame-pad reg-frame tone-p">' +
             '<header class="reg-head tone-p" data-in="rise" data-delay="40">' +
               '<div class="reg-title-group">' +
-                '<div class="reg-code tone-p" data-k="reg-jp">Japan</div>' +
-                '<div>' +
-                  '<div class="reg-sub-ja">法は空白、「空気」のブレーキが効かない</div>' +
-                  '<div class="reg-sub-en">Legal blind spot meets social norms that cannot detect silent AI</div>' +
-                '</div>' +
+                '<div class="reg-code tone-p" data-k="reg-jp">日本</div>' +
+                '<div class="reg-sub-ja">法は空白、「空気」のブレーキが効かない</div>' +
               '</div>' +
-              '<div class="reg-badge">APPI Gap + Social Norm</div>' +
+              '<div class="reg-badge tone-p">法の空白 ＋ 空気の規範</div>' +
             '</header>' +
             '<div class="reg-grid-2">' +
               '<section class="reg-col" data-in="rise" data-delay="140">' +
-                '<div class="reg-num">01 / LEGAL VACUUM</div>' +
-                '<h2 class="reg-col-title">APPI は主に<span class="hl hl-p">「事業者」</span>が対象</h2>' +
-                '<p class="reg-body">日本の個人情報保護法（APPI）は「事業の用に供する個人情報取扱事業者」を主な規制対象としており、個人が私的にAIへ他人の会話やチャットを取り込む行為は直接の規制が届きにくい。</p>' +
+                '<div class="reg-num tone-p">01</div>' +
+                '<h2 class="reg-col-title">個人情報保護法は主に<span class="hl hl-p">「事業者」</span>が対象</h2>' +
+                '<p class="reg-body">日本の個人情報保護法（APPI）は「事業の用に供する個人情報取扱事業者」が主な規制対象。個人が私的にAIへ他人の会話やチャットを取り込む行為には直接の規制が届きにくい。</p>' +
                 '<p class="reg-body">会話当事者による秘密録音も直ちに刑事違法とはならず、問題化しても肖像権・プライバシー侵害として事後の民事判断に委ねられがち。</p>' +
-                '<div class="reg-ref">Law: 個人情報保護法（APPI） / 民事プライバシー判例</div>' +
+                '<div class="reg-ref">個人情報保護法（APPI） / 民事プライバシー判例</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="240">' +
-                '<div class="reg-num">02 / BROKEN NORM</div>' +
+                '<div class="reg-num tone-p">02</div>' +
                 '<h2 class="reg-col-title">強い社会的規範が<span class="hl hl-w">「見えない記録」に空振り</span></h2>' +
                 '<p class="reg-body">日本には、スマホの強制シャッター音に象徴される強い社会的ブレーキ（「空気」・マナー・周囲の目）が存在する。</p>' +
                 '<p class="reg-body">しかし <strong>Slack の裏側での自動巡回</strong> や、<strong>眼鏡・キーホルダー型AI</strong> のように音も視線も出ない記録の前では、その抑止力がまるごと機能しない。</p>' +
-                '<div class="reg-ref">Context: 強制シャッター音規範 vs. 不可視センシング</div>' +
+                '<div class="reg-ref">強制シャッター音規範 vs. 見えない記録</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="320">' +
               '<span>背景：法規制の隙間を「周囲に配慮する空気」が埋めてきたが、常駐AIは空気をすり抜ける。</span>' +
-              '<span class="mono">03 / 03 REGIONS</span>' +
             '</footer>' +
           '</div>'
         );
@@ -570,49 +535,48 @@
     {
       id: 'f12',
       num: '12',
-      phase: 'Comparison',
+      phase: '比較',
       phaseCls: 'p-global',
-      title: '3地域比較マトリクス（US / EU / JP）',
+      title: '3地域の構造のちがいと、共通の穴',
       render: function () {
         return (
           '<div class="frame-pad">' +
-            '<div>' +
-              '<div class="kicker" data-in="fade" data-delay="40">GLOBAL COMPARISON MATRIX</div>' +
-              '<h1 class="f12-title" data-in="rise" data-delay="80">3地域の構造のちがいと、共通の穴</h1>' +
+            '<h1 class="f12-title" data-in="rise" data-delay="60">3地域の構造のちがいと、共通の穴</h1>' +
+            '<div class="matrix-card" data-in="rise" data-delay="140">' +
+              '<table class="matrix">' +
+                '<thead>' +
+                  '<tr>' +
+                    '<th>項目</th>' +
+                    '<th class="th-us" data-k="reg-us">米国</th>' +
+                    '<th class="th-eu" data-k="reg-eu">EU</th>' +
+                    '<th class="th-jp" data-k="reg-jp">日本</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody>' +
+                  '<tr>' +
+                    '<th>法的ブレーキ</th>' +
+                    '<td>連邦・35以上の州は一方同意。<br><strong>CA・IL等 11〜13州</strong>は全当事者同意＆声紋は BIPA 規制。</td>' +
+                    '<td><strong>GDPR</strong> で公共撮影・クラウドAI処理に厳格な法的根拠と透明性を要求（HmbBfDI 2026）。</td>' +
+                    '<td><strong>APPI は事業者中心</strong>。個人の私的AI取り込みは法的空白／秘密録音は事後の民事判断。</td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<th>責任の所在</th>' +
+                    '<td>利用規約で<strong>ユーザー個人へ委譲</strong>＋事後訴訟で調整。</td>' +
+                    '<td>製品側に加え、<strong>装着する個人もデータ管理者</strong>になり得る。</td>' +
+                    '<td>明確な事前ルール不在のまま、<strong>「マナー・空気」</strong>任せ。</td>' +
+                  '</tr>' +
+                  '<tr>' +
+                    '<th>背景と特徴</th>' +
+                    '<td>イノベーション優先の市場設計と、州ごとの規制ねじれ。</td>' +
+                    '<td>基本的人権の事前保護モデル（ただし現場の執行は難題）。</td>' +
+                    '<td>シャッター音型の強い社会規範が、<strong>見えない記録では空振り</strong>。</td>' +
+                  '</tr>' +
+                '</tbody>' +
+              '</table>' +
             '</div>' +
-            '<table class="matrix" data-in="rise" data-delay="150">' +
-              '<thead>' +
-                '<tr>' +
-                  '<th>DIMENSION</th>' +
-                  '<th class="th-us" data-k="reg-us">US</th>' +
-                  '<th class="th-eu" data-k="reg-eu">EU</th>' +
-                  '<th class="th-jp" data-k="reg-jp">Japan</th>' +
-                '</tr>' +
-              '</thead>' +
-              '<tbody>' +
-                '<tr>' +
-                  '<th>法的ブレーキ</th>' +
-                  '<td>連邦・35+州は一方同意。<br><strong>CA・IL等 11〜13州</strong>は全当事者同意＆声紋は BIPA 規制。</td>' +
-                  '<td><strong>GDPR</strong> で公共撮影・クラウドAI処理に厳格な法的根拠と透明性を要求（HmbBfDI 2026）。</td>' +
-                  '<td><strong>APPI は事業者中心</strong>。個人の私的AI取り込みは法的空白／秘密録音は事後の民事判断。</td>' +
-                '</tr>' +
-                '<tr>' +
-                  '<th>責任の所在</th>' +
-                  '<td>利用規約（ToS）で<strong>ユーザー個人へ委譲</strong>＋事後訴訟で調整。</td>' +
-                  '<td>製品側に加え、<strong>装着する個人もデータ管理者</strong>になり得る。</td>' +
-                  '<td>明確な事前ルール不在のまま、<strong>「マナー・空気」</strong>任せ。</td>' +
-                '</tr>' +
-                '<tr>' +
-                  '<th>背景と特徴</th>' +
-                  '<td>イノベーション優先の市場設計と、州ごとの規制ねじれ。</td>' +
-                  '<td>基本的人権の事前保護モデル（ただし現場の執行は難題）。</td>' +
-                  '<td>シャッター音型の強い社会規範が、<strong>見えない記録では空振り</strong>。</td>' +
-                '</tr>' +
-              '</tbody>' +
-            '</table>' +
-            '<div class="f12-hole" data-in="pop" data-delay="260">' +
-              '<span class="f12-hole-tag">SHARED BLIND SPOT</span>' +
-              '<div class="f12-hole-text">どの国でも、巻き込まれる第三者には「気づく手段」も「異議申し立て（Appeal）」もない。</div>' +
+            '<div class="f12-hole" data-in="pop" data-delay="250">' +
+              '<span class="f12-hole-tag">共通の穴</span>' +
+              '<div class="f12-hole-text">どの国でも、巻き込まれる第三者には「気づく手段」も「止める手段」もない。</div>' +
             '</div>' +
           '</div>'
         );
@@ -623,37 +587,35 @@
     {
       id: 'f13',
       num: '13',
-      phase: 'Position',
+      phase: '立場',
       phaseCls: 'p-warn',
-      title: 'トレードオフと俺の立場（Bystander-Centered）',
+      title: '「巻き込まれる隣人」中心の設計へ',
       render: function () {
         return (
-          '<div class="frame-pad">' +
-            '<div class="kicker" data-in="fade" data-delay="40">TRADE-OFF &amp; MY POSITION</div>' +
+          '<div class="frame-pad f13-pad">' +
             '<div class="f13-cols">' +
-              '<section class="f13-box is-benefit" data-in="rise" data-delay="100">' +
-                '<div class="f13-box-head"><span>●</span> Benefits（確かな恩恵）</div>' +
+              '<section class="f13-box is-benefit" data-in="rise" data-delay="80">' +
+                '<div class="f13-box-pill">確かな恩恵</div>' +
                 '<ul class="f13-list">' +
                   '<li>記憶・整理・事務の認知負荷を大きく下げる</li>' +
                   '<li>視覚・聴覚・記憶の障害支援として切実な価値がある</li>' +
                 '</ul>' +
               '</section>' +
-              '<section class="f13-box is-overlooked" data-in="rise" data-delay="180">' +
-                '<div class="f13-box-head"><span>●</span> Overlooked（見落とされる自由）</div>' +
+              '<section class="f13-box is-overlooked" data-in="rise" data-delay="160">' +
+                '<div class="f13-box-pill">見落とされる自由</div>' +
                 '<ul class="f13-list">' +
                   '<li>記録されずに雑談し、弱音や未完成の考えを言える自由</li>' +
                   '<li>巻き込まれる側が気づけず・断れない構造的な非対称</li>' +
                 '</ul>' +
               '</section>' +
             '</div>' +
-            '<div class="f13-position" data-in="rise" data-delay="280">' +
+            '<div class="f13-position" data-in="rise" data-delay="260">' +
               '<p class="f13-pre">全面禁止は非現実的。マナー任せも必ず破綻する。</p>' +
               '<h2 class="f13-claim">' +
-                '<span class="f13-strike">User-Centered</span>' +
+                '<span class="f13-strike">「使う人」中心</span>' +
                 '<span class="f13-arrow">&rarr;</span>' +
-                '<span class="hl hl-w">Bystander-Centered</span> の設計へ。' +
+                '<span class="hl hl-w">「巻き込まれる隣人」中心</span> の設計へ。' +
               '</h2>' +
-              '<p class="f13-claim-sub">使う本人だけでなく、「巻き込まれる隣人」を中心に置いたプライバシー設計。</p>' +
             '</div>' +
           '</div>'
         );
@@ -664,34 +626,33 @@
     {
       id: 'f14',
       num: '14',
-      phase: 'Workshop',
+      phase: 'ワーク',
       phaseCls: 'p-workshop',
-      title: 'Where do YOU draw the line?（15分ワーク）',
+      title: 'あなたの「線」はどこ？（15分）',
       render: function () {
         return (
           '<div class="frame-center">' +
-            '<div class="kicker tone-a" data-in="fade" data-delay="40">PARTICIPATORY WORKSHOP &middot; 15 MIN</div>' +
-            '<h1 class="f14-title" data-in="rise" data-delay="100">Where do YOU draw the line?</h1>' +
-            '<p class="f14-sub" data-in="rise" data-delay="180">ここからは全員で「線」を引く</p>' +
+            '<h1 class="f14-title" data-in="rise" data-delay="80">あなたの「線」はどこ？</h1>' +
+            '<p class="f14-sub" data-in="rise" data-delay="160">ここからは全員で線を引く（15分）</p>' +
             '<div class="f14-badges">' +
-              '<div class="f14-badge is-ok" data-in="pop" data-delay="240">' +
+              '<div class="f14-badge is-ok" data-in="pop" data-delay="220">' +
                 '<div class="f14-mark">○</div>' +
                 '<div class="f14-btitle">OK</div>' +
                 '<div class="f14-bdesc">そのまま使ってよい</div>' +
               '</div>' +
-              '<div class="f14-badge is-cond" data-in="pop" data-delay="310">' +
+              '<div class="f14-badge is-cond" data-in="pop" data-delay="290">' +
                 '<div class="f14-mark">△</div>' +
                 '<div class="f14-btitle">条件つき</div>' +
                 '<div class="f14-bdesc">合図・同意・制限があれば</div>' +
               '</div>' +
-              '<div class="f14-badge is-ng" data-in="pop" data-delay="380">' +
+              '<div class="f14-badge is-ng" data-in="pop" data-delay="360">' +
                 '<div class="f14-mark">×</div>' +
                 '<div class="f14-btitle">NG</div>' +
                 '<div class="f14-bdesc">巻き込まれるのは嫌・禁止</div>' +
               '</div>' +
             '</div>' +
-            '<div class="f14-flow" data-in="fade" data-delay="460">' +
-              'Part 1: 5つのリアル場面で投票（10 min） &rarr; Part 2: エンジニアとして1つ歯止めを足す（4 min）' +
+            '<div class="f14-flow" data-in="fade" data-delay="440">' +
+              '前半：5つのリアル場面で投票（10分） &rarr; 後半：エンジニアとして1つ歯止めを足す（4分）' +
             '</div>' +
           '</div>'
         );
@@ -702,10 +663,10 @@
     {
       id: 'f15',
       num: '15',
-      phase: 'Vote · 10m',
+      phase: '投票',
       phaseCls: 'p-workshop',
       interactive: true,
-      title: '投票ボード：5つのリアル場面',
+      title: '5つのリアル場面',
       render: function () {
         var cardsHtml = SCENARIOS.map(function (s, idx) {
           var v = wsState.votes[s.id];
@@ -719,7 +680,7 @@
             '<article class="s-card' + (focused ? ' is-focused' : '') + '" data-slot="' + idx + '" data-sid="' + s.id + '" data-in="rise" data-delay="' + (60 + idx * 55) + '">' +
               '<div class="s-card-head" data-action="focus" data-sid="' + s.id + '" title="クリックで議論中フォーカス切替">' +
                 '<div class="s-meta">' +
-                  '<span class="s-id">' + s.id + '</span>' +
+                  '<span class="s-id">' + s.num + '</span>' +
                   '<span class="s-focus-pill">' + (focused ? '● 議論中' : 'フォーカス') + '</span>' +
                 '</div>' +
                 '<h2 class="s-title">' + escapeHtml(s.title) + '</h2>' +
@@ -743,7 +704,7 @@
                     '<div class="s-seg seg-cond" style="width:' + pCond.toFixed(1) + '%"></div>' +
                     '<div class="s-seg seg-ng" style="width:' + pNg.toFixed(1) + '%"></div>' +
                   '</div>' +
-                  '<span class="s-total">Total ' + total + '</span>' +
+                  '<span class="s-total">計 ' + total + '</span>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -753,10 +714,7 @@
         return (
           '<div class="ws-pad">' +
             '<header class="ws-head">' +
-              '<div>' +
-                '<div class="kicker tone-a">WORKSHOP 1 / 2 &middot; 10 MIN</div>' +
-                '<h1 class="ws-title">5つのリアル場面 &mdash; あなたの「線」はどこ？</h1>' +
-              '</div>' +
+              '<h1 class="ws-title">5つのリアル場面 &mdash; あなたの「線」はどこ？</h1>' +
               '<div class="ws-tools">' +
                 '<span class="ws-hint">左クリック +1 · 右クリック / Shift -1 · カード上部でフォーカス</span>' +
                 '<button type="button" class="ws-reset-btn" data-action="reset-votes">全リセット</button>' +
@@ -777,10 +735,10 @@
     {
       id: 'f16',
       num: '16',
-      phase: 'Design · 4m',
+      phase: '設計',
       phaseCls: 'p-workshop',
       interactive: true,
-      title: '設計ボード：エンジニアとして足す1つの歯止め',
+      title: 'エンジニアとして足す1つの歯止め',
       render: function () {
         var maxCount = 0;
         var sumCount = 0;
@@ -824,10 +782,7 @@
         return (
           '<div class="ws-pad">' +
             '<header class="ws-head">' +
-              '<div>' +
-                '<div class="kicker tone-b">WORKSHOP 2 / 2 &middot; 4 MIN</div>' +
-                '<h1 class="ws-title">エンジニアとして「1つだけ」歯止めを足すなら？</h1>' +
-              '</div>' +
+              '<h1 class="ws-title">エンジニアとして「1つだけ」歯止めを足すなら？</h1>' +
               '<div class="ws-tools">' +
                 '<span class="ws-hint">カードクリックで投票 +1（右クリック / Shift -1）</span>' +
                 '<button type="button" class="ws-reset-btn" data-action="reset-levers">リセット</button>' +
@@ -836,8 +791,8 @@
             '<div class="d-grid">' + cardsHtml + '</div>' +
             '<div class="idea-bar">' +
               '<form class="idea-form" data-action="idea-form">' +
-                '<span class="idea-label">LIVE MEMO</span>' +
-                '<input type="text" class="idea-input" maxlength="80" placeholder="クラスのアイデア・条件を1行メモ（Enterで追加）..." aria-label="クラスのアイデアメモ">' +
+                '<span class="idea-label">議論メモ</span>' +
+                '<input type="text" class="idea-input" maxlength="80" placeholder="クラスのアイデア・条件を1行メモ（Enterで追加）..." aria-label="クラスの議論メモ">' +
                 '<button type="submit" class="idea-add-btn">追加</button>' +
               '</form>' +
               '<div class="idea-chips">' + chipsHtml + '</div>' +
@@ -850,34 +805,26 @@
       }
     },
 
-    /* Frame 17 — Reflection (5 min) */
+    /* Frame 17 — Reflection */
     {
       id: 'f17',
       num: '17',
-      phase: 'Reflect',
+      phase: '振り返り',
       phaseCls: 'p-closing',
-      title: '振り返り（5分）',
+      title: '2つの問い',
       render: function () {
         return (
           '<div class="f17-wrap">' +
-            '<div class="kicker" data-in="fade" data-delay="40">REFLECTION &middot; 5 MIN</div>' +
             '<div class="f17-questions">' +
-              '<div class="f17-item" data-in="rise" data-delay="120">' +
+              '<div class="f17-item" data-in="rise" data-delay="100">' +
                 '<div class="f17-num">01</div>' +
-                '<div>' +
-                  '<h2 class="f17-q">30分前と比べて、自分の「境界線」は動いた？</h2>' +
-                  '<p class="f17-en">Did your personal boundary shift compared to 30 minutes ago?</p>' +
-                '</div>' +
+                '<h2 class="f17-q">30分前と比べて、自分の「境界線」は動いた？</h2>' +
               '</div>' +
-              '<div class="f17-item" data-in="rise" data-delay="240">' +
+              '<div class="f17-item" data-in="rise" data-delay="220">' +
                 '<div class="f17-num">02</div>' +
-                '<div>' +
-                  '<h2 class="f17-q">使わない隣人を守る設計は、何から始められる？</h2>' +
-                  '<p class="f17-en">Where can we start designing for the bystander who never opted in?</p>' +
-                '</div>' +
+                '<h2 class="f17-q">使わない隣人を守る設計は、何から始められる？</h2>' +
               '</div>' +
             '</div>' +
-            '<div class="kicker" style="opacity:.6" data-in="fade" data-delay="320">THANK YOU FOR JOINING THE DISCUSSION</div>' +
           '</div>'
         );
       }
@@ -887,23 +834,19 @@
     {
       id: 'f18',
       num: '18',
-      phase: 'Closing',
+      phase: '結び',
       phaseCls: 'p-closing',
-      title: '結び ＆ 検証済み一次出典',
+      title: '結び ＆ 一次資料・出典一覧',
       render: function () {
-        var data = getDeckData();
         var sources = getSourcesList();
         var shown = sources.slice(0, 8);
         var extraCount = Math.max(0, sources.length - shown.length);
-        var creditText = (data && data.meta && data.meta.imageCredit)
-          ? data.meta.imageCredit
-          : 'Image credit: assets/mori-icon.jpg (Self-owned portrait by Moriumi Maeda)';
 
         var cards = shown.map(function (src, idx) {
-          var metaLeft = [src.region || src.category || src.tag || 'PRIMARY', src.year || src.date || '']
+          var metaLeft = [src.region || src.category || src.tag || '一次資料', src.year || src.date || '']
             .filter(Boolean).join(' · ');
           var org = src.org || src.publisher || src.author || '';
-          var title = src.title || src.name || src.url || 'Source';
+          var title = src.title || src.name || src.url || '出典';
           var url = src.url || '#';
           return (
             '<a class="f18-src-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" data-in="rise" data-delay="' + (120 + idx * 40) + '">' +
@@ -921,26 +864,22 @@
           '<div class="f18-wrap">' +
             '<div class="f18-closing">' +
               '<div class="avatar-me sz-72" data-k="node-me">' +
-                '<img src="assets/mori-icon.jpg" alt="Moriumi Maeda">' +
+                '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
               '</div>' +
               '<div>' +
-                '<h1 class="f18-title" data-in="rise" data-delay="60">&ldquo;My Context&rdquo; is never only mine.</h1>' +
+                '<h1 class="f18-title" data-in="rise" data-delay="60">「俺のコンテキスト」は、もう俺だけのものじゃない。</h1>' +
                 '<p class="f18-next" data-in="fade" data-delay="150">' +
-                  'Next（期末に向けて）: この非対称な体験を、触って体感できるインタラクティブ・インスタレーションへ。' +
+                  '期末展示に向けて：この非対称な体験を、触って体感できる展示へ。' +
                 '</p>' +
               '</div>' +
             '</div>' +
             '<div class="f18-src-head" data-in="fade" data-delay="120">' +
-              '<span class="kicker">VERIFIED PRIMARY SOURCES</span>' +
-              '<span class="mono" style="font-size:16px;color:var(--sub);">' +
+              '<span class="f18-src-label">一次資料・出典一覧</span>' +
+              '<span class="f18-src-count">' +
                 '全 ' + sources.length + ' 件' + (extraCount > 0 ? '（残り ' + extraCount + ' 件はメモ N の出典タブ）' : '（クリックで一次資料を開く）') +
               '</span>' +
             '</div>' +
             '<div class="f18-src-grid">' + cards + '</div>' +
-            '<div class="f18-credit" data-in="fade" data-delay="280">' +
-              '<span>' + escapeHtml(creditText) + '</span>' +
-              '<span>Press N for speaker notes &amp; full references</span>' +
-            '</div>' +
           '</div>'
         );
       },
@@ -982,7 +921,7 @@
       if (segNg) segNg.style.width = pNg.toFixed(1) + '%';
 
       var totalEl = card.querySelector('.s-total');
-      if (totalEl) totalEl.textContent = 'Total ' + total;
+      if (totalEl) totalEl.textContent = '計 ' + total;
     }
 
     function updateFocusUI() {
@@ -1615,7 +1554,7 @@
 
   function renderDrawer() {
     var spec = FRAMES[curIndex] || FRAMES[0];
-    drawerTagEl.textContent = 'FRAME ' + spec.num + ' / ' + String(FRAMES.length).padStart(2, '0');
+    drawerTagEl.textContent = spec.num + ' / ' + String(FRAMES.length).padStart(2, '0');
     drawerTitleEl.textContent = spec.title;
 
     drawerEl.querySelectorAll('.drawer-tab').forEach(function (tab) {

@@ -1,86 +1,118 @@
 /* ==========================================================================
    graph.js — 4-Step Personal AI Network Graph Engine (Frames 03–06)
-   Canvas coordinate space: 1920 x 830 (strictly non-overlapping layout)
+   Logo-first visual chips on an expanded 1920 x 890 canvas
    ========================================================================== */
 
 (function (global) {
   'use strict';
 
   var CANVAS_W = 1920;
-  var CANVAS_H = 830;
+  var CANVAS_H = 890;
   var renderSeq = 0;
+
+  /* Exact rendered bounding-box spec for layout verification (matches deck.css) */
+  var NODE_BOX = {
+    ai: {
+      lg: { w: 344, h: 98 },
+      md: { w: 286, h: 82 },
+      sm: { w: 248, h: 70 },
+      xs: { w: 214, h: 58 }
+    },
+    digital: {
+      md: { w: 282, h: 82 },
+      sm: { w: 244, h: 68 },
+      xs: { w: 214, h: 56 }
+    },
+    wearable: {
+      lg: { w: 360, h: 92 },
+      xs: { w: 266, h: 60 }
+    },
+    other: {
+      other: { w: 256, h: 78, topExtra: 14 }
+    }
+  };
 
   var NODE_META = {
     'ai-muse': {
       layer: 'ai',
       title: 'Muse (μ)',
       sub: '常駐AI・生活と予定',
-      tag: 'AI'
+      video: 'assets/muse-mu.mp4',
+      poster: 'assets/icons/muse.png'
     },
     'ai-dots': {
       layer: 'ai',
       title: 'OpenAI Dots',
-      sub: '24h クラウドPC・2026.09〜',
-      tag: 'AI'
+      sub: '24時間クラウドPC',
+      icon: 'assets/icons/dots.png'
     },
     'ai-hermes': {
       layer: 'ai',
       title: 'Hermes',
       sub: 'ThinkPad X270 常駐',
-      tag: 'AI'
+      icon: 'assets/icons/hermes.png'
     },
     'ai-wiki': {
       layer: 'ai',
       title: 'LLM-Wiki',
       sub: '個人外部記憶',
-      tag: 'AI'
+      icon: 'assets/icons/wiki.png'
     },
 
     'dig-slack': {
       layer: 'digital',
       title: 'Slack',
-      sub: '研究室・クラス'
+      sub: '研究室・クラス',
+      icon: 'assets/icons/slack.png'
     },
     'dig-gmail': {
       layer: 'digital',
       title: 'Gmail',
-      sub: '連絡・就活・私信'
+      sub: '連絡・就活・私信',
+      icon: 'assets/icons/gmail.png'
     },
     'dig-cal': {
       layer: 'digital',
       title: 'Calendar',
-      sub: '予定・同伴者'
+      sub: '予定・同伴者',
+      icon: 'assets/icons/calendar.png'
     },
     'dig-drive': {
       layer: 'digital',
       title: 'Google Drive',
-      sub: '共有資料・履歴'
+      sub: '共有資料・履歴',
+      icon: 'assets/icons/drive.png'
     },
     'dig-github': {
       layer: 'digital',
       title: 'GitHub',
-      sub: 'コード・開発ログ'
+      sub: 'コード・開発ログ',
+      icon: 'assets/icons/github.png'
     },
     'dig-mf': {
       layer: 'digital',
       title: 'Money Forward',
-      sub: '支出・行動履歴'
+      sub: '支出・行動履歴',
+      icon: 'assets/icons/moneyforward.png'
     },
 
     'phys-plaud': {
       layer: 'wearable',
       title: 'Plaud Note / NotePin',
-      sub: '通話・対面録音＋声紋識別'
+      sub: '対面録音＋声紋識別',
+      icon: 'assets/icons/plaud.png'
     },
     'phys-meta': {
       layer: 'wearable',
       title: 'Ray-Ban Meta',
-      sub: '普通の眼鏡に見えるカメラ＋AI'
+      sub: '眼鏡型カメラ＋AI',
+      icon: 'assets/icons/rayban.png'
     },
     'phys-charm': {
       layer: 'wearable',
       title: 'Muse Charm',
-      sub: '2026.12出荷・カメラ＋マイク＋5G'
+      sub: 'カメラ＋マイク＋5G',
+      icon: 'assets/icons/charm.png'
     },
 
     'oth-semi': {
@@ -125,27 +157,21 @@
     }
   };
 
-  /* Step-by-step explicit coordinates in 1920 x 830 space */
+  /* Step-by-step explicit coordinates in 1920 x 890 space */
   var STEPS = {
     1: {
-      kicker: '01 / AI AGENT LAYER',
-      kickerTone: 'ai',
-      caption: 'Personal AI agents now run 24/7 in the background.',
-      captionSub: '自分のPCやクラウドに常駐し、24時間動き続けるパーソナルAI。',
+      caption: '自分のPCやクラウドに常駐し、24時間動き続けるパーソナルAI。',
       captionWarn: false,
-      meSize: 144,
-      mePos: { x: 960, y: 415 },
+      meSize: 156,
+      mePos: { x: 960, y: 445 },
       showAllow: false,
       mutedLayers: [],
       newLayer: 'ai',
-      legend: [
-        { cls: 'ai', label: 'AI エージェント層' }
-      ],
       nodes: {
-        'ai-muse':   { x: 600,  y: 235, size: 'lg' },
-        'ai-dots':   { x: 1320, y: 235, size: 'lg' },
-        'ai-hermes': { x: 600,  y: 595, size: 'lg' },
-        'ai-wiki':   { x: 1320, y: 595, size: 'lg' }
+        'ai-muse':   { x: 560,  y: 240, size: 'lg' },
+        'ai-dots':   { x: 1360, y: 240, size: 'lg' },
+        'ai-hermes': { x: 560,  y: 650, size: 'lg' },
+        'ai-wiki':   { x: 1360, y: 650, size: 'lg' }
       },
       edges: [
         { from: 'node-me', to: 'ai-muse',   layer: 'ai', bend: -18 },
@@ -156,32 +182,25 @@
     },
 
     2: {
-      kicker: '02 / DIGITAL CONTEXT',
-      kickerTone: 'digital',
       caption: 'これだけでも、めちゃくちゃ便利。',
-      captionSub: 'Already insanely useful — chat, mail, schedule, docs, code, and finances in one memory.',
       captionWarn: false,
-      meSize: 116,
-      mePos: { x: 960, y: 415 },
+      meSize: 128,
+      mePos: { x: 960, y: 445 },
       showAllow: false,
       mutedLayers: [],
       newLayer: 'digital',
-      legend: [
-        { cls: 'ai', label: 'AI エージェント' },
-        { cls: 'digital', label: 'デジタル連携層' }
-      ],
       nodes: {
-        'ai-muse':   { x: 735,  y: 295, size: 'md' },
-        'ai-dots':   { x: 1185, y: 295, size: 'md' },
-        'ai-hermes': { x: 735,  y: 535, size: 'md' },
-        'ai-wiki':   { x: 1185, y: 535, size: 'md' },
+        'ai-muse':   { x: 710,  y: 300, size: 'md' },
+        'ai-dots':   { x: 1210, y: 300, size: 'md' },
+        'ai-hermes': { x: 710,  y: 590, size: 'md' },
+        'ai-wiki':   { x: 1210, y: 590, size: 'md' },
 
-        'dig-slack':  { x: 400,  y: 170, size: 'md' },
-        'dig-cal':    { x: 345,  y: 415, size: 'md' },
-        'dig-github': { x: 400,  y: 660, size: 'md' },
-        'dig-gmail':  { x: 1520, y: 170, size: 'md' },
-        'dig-drive':  { x: 1575, y: 415, size: 'md' },
-        'dig-mf':     { x: 1520, y: 660, size: 'md' }
+        'dig-slack':  { x: 340,  y: 175, size: 'md' },
+        'dig-cal':    { x: 275,  y: 445, size: 'md' },
+        'dig-github': { x: 340,  y: 715, size: 'md' },
+        'dig-gmail':  { x: 1580, y: 175, size: 'md' },
+        'dig-drive':  { x: 1645, y: 445, size: 'md' },
+        'dig-mf':     { x: 1580, y: 715, size: 'md' }
       },
       edges: [
         { from: 'node-me', to: 'ai-muse',   layer: 'ai', bend: -10 },
@@ -201,37 +220,29 @@
     },
 
     3: {
-      kicker: '03 / PHYSICAL WEARABLES · 2026',
-      kickerTone: 'wearable',
       caption: '飽き足らず、現実の会話も視界も全部渡したくなる。',
-      captionSub: 'Always-on microphones, smart glasses, and 5G camera charms bring offline life into the graph.',
       captionWarn: false,
-      meSize: 104,
-      mePos: { x: 960, y: 415 },
+      meSize: 112,
+      mePos: { x: 960, y: 445 },
       showAllow: false,
       mutedLayers: [],
       newLayer: 'wearable',
-      legend: [
-        { cls: 'ai', label: 'AI エージェント' },
-        { cls: 'digital', label: 'デジタル連携' },
-        { cls: 'wearable', label: '物理ウェアラブル層' }
-      ],
       nodes: {
-        'ai-muse':   { x: 765,  y: 315, size: 'sm' },
-        'ai-dots':   { x: 1155, y: 315, size: 'sm' },
-        'ai-hermes': { x: 765,  y: 515, size: 'sm' },
-        'ai-wiki':   { x: 1155, y: 515, size: 'sm' },
+        'ai-muse':   { x: 735,  y: 330, size: 'sm' },
+        'ai-dots':   { x: 1185, y: 330, size: 'sm' },
+        'ai-hermes': { x: 735,  y: 560, size: 'sm' },
+        'ai-wiki':   { x: 1185, y: 560, size: 'sm' },
 
-        'dig-slack':  { x: 495,  y: 178, size: 'sm' },
-        'dig-cal':    { x: 745,  y: 122, size: 'sm' },
-        'dig-github': { x: 430,  y: 345, size: 'sm' },
-        'dig-gmail':  { x: 1425, y: 178, size: 'sm' },
-        'dig-mf':     { x: 1175, y: 122, size: 'sm' },
-        'dig-drive':  { x: 1490, y: 345, size: 'sm' },
+        'dig-slack':  { x: 460,  y: 175, size: 'sm' },
+        'dig-cal':    { x: 755,  y: 115, size: 'sm' },
+        'dig-github': { x: 360,  y: 355, size: 'sm' },
+        'dig-gmail':  { x: 1460, y: 175, size: 'sm' },
+        'dig-mf':     { x: 1165, y: 115, size: 'sm' },
+        'dig-drive':  { x: 1560, y: 355, size: 'sm' },
 
-        'phys-plaud': { x: 470,  y: 622, size: 'lg' },
-        'phys-meta':  { x: 960,  y: 716, size: 'lg' },
-        'phys-charm': { x: 1450, y: 622, size: 'lg' }
+        'phys-plaud': { x: 430,  y: 685, size: 'lg' },
+        'phys-meta':  { x: 960,  y: 775, size: 'lg' },
+        'phys-charm': { x: 1490, y: 685, size: 'lg' }
       },
       edges: [
         { from: 'node-me', to: 'ai-muse',   layer: 'ai', bend: -8 },
@@ -254,46 +265,39 @@
     },
 
     4: {
-      kicker: '04 / THE HIDDEN RADIUS',
-      kickerTone: 'other',
       caption: '俺は同意した。でも、関わる他人は一言も同意していない。',
-      captionSub: 'I clicked “Allow.” Everyone pulled into my context never consented.',
       captionWarn: true,
-      meSize: 100,
-      mePos: { x: 960, y: 415 },
+      meSize: 104,
+      mePos: { x: 960, y: 445 },
       showAllow: true,
       mutedLayers: ['ai', 'digital', 'wearable'],
       newLayer: 'other',
-      legend: [
-        { cls: 'allow', label: '✓ 本人のみ同意' },
-        { cls: 'other', label: '✕ 無同意の第三者（8領域）' }
-      ],
       nodes: {
-        'ai-muse':   { x: 742,  y: 372, size: 'xs' },
-        'ai-dots':   { x: 1178, y: 372, size: 'xs' },
-        'ai-hermes': { x: 755,  y: 502, size: 'xs' },
-        'ai-wiki':   { x: 1165, y: 502, size: 'xs' },
+        'ai-muse':   { x: 714,  y: 404, size: 'xs' },
+        'ai-dots':   { x: 1206, y: 404, size: 'xs' },
+        'ai-hermes': { x: 735,  y: 530, size: 'xs' },
+        'ai-wiki':   { x: 1185, y: 530, size: 'xs' },
 
-        'dig-slack':  { x: 570,  y: 204, size: 'xs' },
-        'dig-cal':    { x: 810,  y: 204, size: 'xs' },
-        'dig-github': { x: 532,  y: 368, size: 'xs' },
-        'dig-gmail':  { x: 1350, y: 204, size: 'xs' },
-        'dig-mf':     { x: 1110, y: 204, size: 'xs' },
-        'dig-drive':  { x: 1388, y: 368, size: 'xs' },
+        'dig-slack':  { x: 565,  y: 225, size: 'xs' },
+        'dig-cal':    { x: 810,  y: 215, size: 'xs' },
+        'dig-github': { x: 465,  y: 392, size: 'xs' },
+        'dig-gmail':  { x: 1355, y: 225, size: 'xs' },
+        'dig-mf':     { x: 1110, y: 215, size: 'xs' },
+        'dig-drive':  { x: 1455, y: 392, size: 'xs' },
 
-        'phys-plaud': { x: 555,  y: 588, size: 'xs' },
-        'phys-meta':  { x: 960,  y: 635, size: 'xs' },
-        'phys-charm': { x: 1365, y: 588, size: 'xs' },
+        'phys-plaud': { x: 540,  y: 622, size: 'xs' },
+        'phys-meta':  { x: 960,  y: 675, size: 'xs' },
+        'phys-charm': { x: 1380, y: 622, size: 'xs' },
 
         /* Outer ring: 8 unconsented others */
-        'oth-semi':   { x: 275,  y: 96,  size: 'other', delay: 120 },
-        'oth-class':  { x: 180,  y: 255, size: 'other', delay: 170 },
-        'oth-client': { x: 1645, y: 96,  size: 'other', delay: 220 },
-        'oth-family': { x: 1740, y: 255, size: 'other', delay: 270 },
-        'oth-friend': { x: 180,  y: 560, size: 'other', delay: 320 },
-        'oth-cafe':   { x: 355,  y: 742, size: 'other', delay: 370 },
-        'oth-campus': { x: 1565, y: 742, size: 'other', delay: 420 },
-        'oth-train':  { x: 1740, y: 560, size: 'other', delay: 470 }
+        'oth-semi':   { x: 250,  y: 96,  size: 'other', delay: 120 },
+        'oth-class':  { x: 190,  y: 265, size: 'other', delay: 170 },
+        'oth-client': { x: 1670, y: 96,  size: 'other', delay: 220 },
+        'oth-family': { x: 1730, y: 265, size: 'other', delay: 270 },
+        'oth-friend': { x: 190,  y: 585, size: 'other', delay: 320 },
+        'oth-cafe':   { x: 395,  y: 792, size: 'other', delay: 370 },
+        'oth-campus': { x: 1525, y: 792, size: 'other', delay: 420 },
+        'oth-train':  { x: 1730, y: 585, size: 'other', delay: 470 }
       },
       edges: [
         { from: 'node-me', to: 'ai-muse',   layer: 'ai', bend: -6 },
@@ -341,7 +345,7 @@
     return step.nodes[id];
   }
 
-  function quadPath(p1, p2, bend) {
+  function quadControl(p1, p2, bend) {
     var mx = (p1.x + p2.x) / 2;
     var my = (p1.y + p2.y) / 2;
     var dx = p2.x - p1.x;
@@ -349,11 +353,38 @@
     var len = Math.hypot(dx, dy) || 1;
     var nx = -dy / len;
     var ny = dx / len;
-    var cx = mx + nx * (bend || 0);
-    var cy = my + ny * (bend || 0);
+    return {
+      x: mx + nx * (bend || 0),
+      y: my + ny * (bend || 0)
+    };
+  }
+
+  function quadPath(p1, p2, c) {
     return 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) +
-           ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
+           ' Q ' + c.x.toFixed(1) + ' ' + c.y.toFixed(1) +
            ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+  }
+
+  /* Compute connector dot point right at the outer border of a node */
+  function borderPoint(step, id, towards) {
+    var p = getPoint(step, id);
+    if (!p) return null;
+    var vx = towards.x - p.x;
+    var vy = towards.y - p.y;
+    var len = Math.hypot(vx, vy) || 1;
+    if (id === 'node-me') {
+      var r = step.meSize / 2 + 6;
+      return { x: p.x + (vx / len) * r, y: p.y + (vy / len) * r };
+    }
+    var meta = NODE_META[id];
+    var box = meta && NODE_BOX[meta.layer] && NODE_BOX[meta.layer][p.size];
+    if (!box) return p;
+    var hw = box.w / 2 + 3;
+    var hh = box.h / 2 + 3;
+    var tx = Math.abs(vx) > 0.001 ? hw / Math.abs(vx) : 1e9;
+    var ty = Math.abs(vy) > 0.001 ? hh / Math.abs(vy) : 1e9;
+    var t = Math.min(tx, ty);
+    return { x: p.x + vx * t, y: p.y + vy * t };
   }
 
   function buildSvg(step, stepNum) {
@@ -361,21 +392,23 @@
     var uid = 'g' + stepNum + '_' + renderSeq;
     var defs = [];
     var paths = [];
+    var dots = [];
 
-    /* Subtle architectural concentric guide rings */
+    /* Subtle architectural concentric guide rings centered on (960, 445) */
     var rings = '';
     if (stepNum === 1) {
-      rings = '<circle class="g-ring" cx="960" cy="415" r="260" />' +
-              '<circle class="g-ring" cx="960" cy="415" r="410" />';
+      rings = '<circle class="g-ring" cx="960" cy="445" r="270" />' +
+              '<circle class="g-ring" cx="960" cy="445" r="450" />';
     } else if (stepNum === 2) {
-      rings = '<circle class="g-ring" cx="960" cy="415" r="240" />' +
-              '<circle class="g-ring" cx="960" cy="415" r="590" />';
+      rings = '<circle class="g-ring" cx="960" cy="445" r="275" />' +
+              '<circle class="g-ring" cx="960" cy="445" r="655" />';
     } else if (stepNum === 3) {
-      rings = '<circle class="g-ring" cx="960" cy="415" r="220" />' +
-              '<circle class="g-ring" cx="960" cy="415" r="460" />';
+      rings = '<circle class="g-ring" cx="960" cy="445" r="245" />' +
+              '<circle class="g-ring" cx="960" cy="445" r="510" />';
     } else if (stepNum === 4) {
-      rings = '<circle class="g-ring g-ring-allow" cx="960" cy="415" r="82" />' +
-              '<ellipse class="g-ring g-ring-warn" cx="960" cy="415" rx="790" ry="370" />';
+      rings = '<circle class="g-ring g-ring-allow" cx="960" cy="445" r="76" />' +
+              '<circle class="g-ring g-ring-allow-outer" cx="960" cy="445" r="102" />' +
+              '<ellipse class="g-ring g-ring-warn" cx="960" cy="445" rx="805" ry="390" />';
     }
 
     step.edges.forEach(function (edge, idx) {
@@ -383,7 +416,8 @@
       var p2 = getPoint(step, edge.to);
       if (!p1 || !p2) return;
 
-      var d = quadPath(p1, p2, edge.bend);
+      var ctrl = quadControl(p1, p2, edge.bend);
+      var d = quadPath(p1, p2, ctrl);
       var isMuted = step.mutedLayers.indexOf(edge.layer) !== -1;
       var isNew = edge.layer === step.newLayer;
       var delayMs = edge.delay != null ? edge.delay : (idx % 6) * 55;
@@ -409,6 +443,25 @@
           ' />'
         );
       }
+
+      /* Terminal connector dots at node outer borders */
+      var dotCls = 'g-dot g-dot-' + edge.layer + (isMuted ? ' is-muted' : '') + (isNew ? ' is-new' : '');
+      var dStart = borderPoint(step, edge.from, ctrl);
+      var dEnd = borderPoint(step, edge.to, ctrl);
+      if (dStart && edge.from === 'node-me') {
+        dots.push(
+          '<circle class="' + dotCls + '" cx="' + dStart.x.toFixed(1) + '" cy="' + dStart.y.toFixed(1) + '" r="4.2"' +
+            (isNew ? ' style="--ed:' + delayMs + 'ms"' : '') +
+          ' />'
+        );
+      }
+      if (dEnd) {
+        dots.push(
+          '<circle class="' + dotCls + '" cx="' + dEnd.x.toFixed(1) + '" cy="' + dEnd.y.toFixed(1) + '" r="4.5"' +
+            (isNew ? ' style="--ed:' + (delayMs + 220) + 'ms"' : '') +
+          ' />'
+        );
+      }
     });
 
     return (
@@ -416,8 +469,29 @@
         (defs.length ? '<defs>' + defs.join('') + '</defs>' : '') +
         '<g class="g-rings">' + rings + '</g>' +
         '<g class="g-edges">' + paths.join('') + '</g>' +
+        '<g class="g-dots">' + dots.join('') + '</g>' +
       '</svg>'
     );
+  }
+
+  function buildMedia(meta) {
+    if (meta.video) {
+      return (
+        '<div class="g-icon-plate is-video">' +
+          '<video class="g-node-video" src="' + escapeHtml(meta.video) + '"' +
+            (meta.poster ? ' poster="' + escapeHtml(meta.poster) + '"' : '') +
+            ' autoplay loop muted playsinline></video>' +
+        '</div>'
+      );
+    }
+    if (meta.icon) {
+      return (
+        '<div class="g-icon-plate">' +
+          '<img class="g-node-icon" src="' + escapeHtml(meta.icon) + '" alt="' + escapeHtml(meta.title) + '">' +
+        '</div>'
+      );
+    }
+    return '';
   }
 
   function buildNodes(step) {
@@ -431,23 +505,23 @@
         '<div class="avatar-me g-me-circle' + (step.showAllow ? ' is-allow' : '') + '" ' +
              'data-k="node-me" ' +
              'style="width:' + step.meSize + 'px;height:' + step.meSize + 'px;">' +
-          '<img src="assets/mori-icon.jpg" alt="Moriumi Maeda">' +
+          '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
         '</div>' +
       '</div>'
     );
 
-    /* Center "Me" caption below avatar (sibling so circle aspect ratio never stretches) */
+    /* Center black pill below avatar (sibling so circle aspect ratio never stretches) */
     html.push(
-      '<div class="g-anchor g-anchor-melabel" style="left:' + me.x + 'px;top:' + (me.y + meRadius + 20) + 'px;">' +
-        '<div class="g-me-label" data-k="node-me-label">Me (Moriumi)</div>' +
+      '<div class="g-anchor g-anchor-melabel" style="left:' + me.x + 'px;top:' + (me.y + meRadius + 24) + 'px;">' +
+        '<div class="g-me-label" data-k="node-me-label">前田 守海</div>' +
       '</div>'
     );
 
-    /* Step 4 bright green "I clicked Allow" badge right above avatar */
+    /* Step 4 bright green consent badge right above avatar */
     if (step.showAllow) {
       html.push(
-        '<div class="g-anchor g-anchor-allow" style="left:' + me.x + 'px;top:' + (me.y - meRadius - 30) + 'px;">' +
-          '<div class="badge-allow" data-in="pop" data-delay="90">✓ I clicked &ldquo;Allow&rdquo;</div>' +
+        '<div class="g-anchor g-anchor-allow" style="left:' + me.x + 'px;top:' + (me.y - meRadius - 32) + 'px;">' +
+          '<div class="badge-allow" data-in="pop" data-delay="90">✓ 俺は「許可」を押した</div>' +
         '</div>'
       );
     }
@@ -460,8 +534,10 @@
 
       var isMuted = step.mutedLayers.indexOf(meta.layer) !== -1;
       var isNew = meta.layer === step.newLayer;
+      var hasMedia = Boolean(meta.video || meta.icon);
       var classes = [
         'g-node',
+        hasMedia ? 'g-node-chip' : 'g-node-text',
         'g-layer-' + meta.layer,
         'g-size-' + pos.size
       ];
@@ -475,15 +551,27 @@
 
       var badgeHtml = '';
       if (meta.layer === 'other') {
-        badgeHtml = '<span class="badge-noconsent">✕ NO CONSENT</span>';
+        badgeHtml = '<span class="badge-noconsent">同意なし</span>';
       }
+
+      var innerHtml = hasMedia
+        ? (
+            buildMedia(meta) +
+            '<div class="g-node-body">' +
+              '<div class="g-node-title">' + escapeHtml(meta.title) + '</div>' +
+              (meta.sub ? '<div class="g-node-sub">' + escapeHtml(meta.sub) + '</div>' : '') +
+            '</div>'
+          )
+        : (
+            badgeHtml +
+            '<div class="g-node-title">' + escapeHtml(meta.title) + '</div>' +
+            (meta.sub ? '<div class="g-node-sub">' + escapeHtml(meta.sub) + '</div>' : '')
+          );
 
       html.push(
         '<div class="g-anchor" style="left:' + pos.x + 'px;top:' + pos.y + 'px;">' +
           '<div class="' + classes.join(' ') + '" data-k="' + id + '"' + inAttrs + '>' +
-            badgeHtml +
-            '<div class="g-node-title">' + escapeHtml(meta.title) + '</div>' +
-            (meta.sub ? '<div class="g-node-sub">' + escapeHtml(meta.sub) + '</div>' : '') +
+            innerHtml +
           '</div>' +
         '</div>'
       );
@@ -492,31 +580,12 @@
     return html.join('');
   }
 
-  function buildLegend(step) {
-    return step.legend.map(function (item) {
-      return (
-        '<span class="g-leg-item g-leg-' + item.cls + '">' +
-          '<i class="g-leg-dot" aria-hidden="true"></i>' +
-          escapeHtml(item.label) +
-        '</span>'
-      );
-    }).join('');
-  }
-
   function renderStep(stepNum) {
     var step = STEPS[stepNum];
     if (!step) return '';
 
     return (
       '<div class="frame-graph" data-step="' + stepNum + '">' +
-        '<header class="g-topbar">' +
-          '<div class="g-kicker g-tone-' + step.kickerTone + '" data-k="graph-kicker">' +
-            escapeHtml(step.kicker) +
-          '</div>' +
-          '<div class="g-legend" data-in="fade" data-delay="80">' +
-            buildLegend(step) +
-          '</div>' +
-        '</header>' +
         '<div class="graph-stage">' +
           buildSvg(step, stepNum) +
           '<div class="graph-nodes">' +
@@ -527,9 +596,6 @@
           '<p class="g-caption' + (step.captionWarn ? ' is-warn' : '') + '" data-in="rise" data-delay="120">' +
             escapeHtml(step.caption) +
           '</p>' +
-          (step.captionSub
-            ? '<p class="g-caption-sub" data-in="fade" data-delay="200">' + escapeHtml(step.captionSub) + '</p>'
-            : '') +
         '</footer>' +
       '</div>'
     );
@@ -538,7 +604,9 @@
   global.NetworkGraph = {
     CANVAS_W: CANVAS_W,
     CANVAS_H: CANVAS_H,
+    NODE_BOX: NODE_BOX,
+    NODE_META: NODE_META,
     STEPS: STEPS,
     renderStep: renderStep
   };
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);

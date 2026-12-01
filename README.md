@@ -63,15 +63,23 @@ python3 -m http.server 8890 --bind 127.0.0.1
 - `Bystander-Centered Design` の提案は発表者の見解であり、Frames 15–16 の5シナリオ（S1–S5）および4設計レバー（L1–L4）は授業議論用の仮想設定です。
 - 実際の Slack・メール本文、第三者の実名・連絡先・顔写真などの機微情報はリポジトリ内に一切含めていません。
 
-## 画像クレジット
+## 画像・ロゴクレジット
 
 - `assets/mori-icon.jpg`: 発表者本人アイコン（Moriumi Maeda / GitHub [`@novelsavage`](https://github.com/novelsavage)）
+- `assets/muse-mu.mp4`, `assets/icons/muse.png`: 本人所有の Muse（μ）アバター素材
+- `assets/icons/dots.png`: 本人画面収録の OpenAI Dots アバター素材
+- `assets/icons/hermes.png`: NousResearch [`hermes-agent`](https://github.com/NousResearch/hermes-agent) 公式アイコン
+- `assets/icons/wiki.png`: [Obsidian](https://obsidian.md/) 公式ロゴ
+- `assets/icons/slack.png`, `gmail.png`, `calendar.png`, `drive.png`, `github.png`, `moneyforward.png`: 各サービスの公式ブランドロゴ（Wikimedia Commons / GitHub Primer Octicons / 公式アプリアイコンより教育発表での参照用途として引用）
+- `assets/icons/plaud.png`: [Plaud 公式ストア](https://jp.plaud.ai/) Plaud NotePin 製品画像
+- `assets/icons/rayban.png`: [Meta Newsroom](https://about.fb.com/news/) Ray-Ban Meta 公式プレス画像
+- `assets/icons/charm.png`: Meta Connect 2026 発表の Muse Charm 製品画像（[GIGAZINE 報道記事](https://gigazine.net/news/20260924-meta-muse-charm/)より参照）
 
 ## ファイル構成
 
-- `index.html`, `deck.css`, `deck.js` — 18フレーム本体、FLIP遷移、ライブ投票・設計ボード、メモ/出典ドロワー
+- `index.html`, `deck.css`, `deck.js` — 18フレーム本体（`LINE Seed JP`・Material 3 トーナルスタイル）、FLIP遷移、ライブ投票・設計ボード、メモ/出典ドロワー
 - `graph.js` — Frames 03–06 用の4段階パーソナルAIネットワークグラフ描画エンジン
 - `data/sources-and-notes.js` — 検証済み一次出典一覧、冒頭英語スクリプト、全18フレーム発表・ファシリ台本
 - `FACILITATION_PLAN.md` — 提出・印刷用の1ページ進行計画＋一次出典一覧
 - `PLAN.md` — 18フレーム構成案・4段階グラフ演出・期末展示への接続メモ
-- `assets/mori-icon.jpg` — 発表者本人アイコン
+- `assets/mori-icon.jpg`, `assets/muse-mu.mp4`, `assets/icons/*.png` — 本人アイコン、Muse動画、各種ロゴ・製品画像
