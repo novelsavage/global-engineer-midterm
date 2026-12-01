@@ -2291,3 +2291,32 @@ body.clean-mode #progress {
     transition: none !important;
   }
 }
+
+#btn-language .is-current {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[lang="en"] .g-node-title,
+html[lang="en"] .g-node-sub {
+  white-space: normal;
+}
+
+@media (max-width: 460px) {
+  #hud {
+    right: 8px;
+    gap: 2px;
+    padding-inline: 4px;
+  }
+
+  #hud .hud-btn,
+  #hud .hud-counter {
+    padding-inline: 5px;
+  }
+
+  #hud kbd,
+  #btn-overview {
+    display: none;
+  }
+}

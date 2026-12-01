@@ -6,6 +6,8 @@
 (function (global) {
   'use strict';
 
+  var t = global.DeckLanguage.t;
+
   var STORAGE_KEY = 'ge_w10_workshop_state_v2';
   var FLIP_DURATION = 520;
   var FLIP_EASING = 'cubic-bezier(.22, 1, .36, 1)';
@@ -47,23 +49,23 @@
     {
       id: 'S1',
       num: '01',
-      title: 'メールの自動巡回',
-      shortTitle: 'メール自動巡回',
-      desc: '友人や就活先とのメールを、自分のパーソナルAIが自動で読み込んで記憶・整理する。'
+      title: t('メールの自動巡回', 'Automatic email scanning'),
+      shortTitle: t('メール自動巡回', 'Email scanning'),
+      desc: t('友人や就活先とのメールを、自分のパーソナルAIが自動で読み込んで記憶・整理する。', 'Your AI automatically reads, remembers, and organizes emails with friends and prospective employers.')
     },
     {
       id: 'S2',
       num: '02',
-      title: '電車・キャンパスでのメガネカメラ',
-      shortTitle: '電車・キャンパスのメガネカメラ',
-      desc: '通学電車や大学の構内で、AIメガネを常時かけている（小さなLED点灯のみ）。'
+      title: t('電車・キャンパスでのメガネカメラ', 'Camera glasses on trains and campus'),
+      shortTitle: t('電車・キャンパスのメガネカメラ', 'Camera glasses in public'),
+      desc: t('通学電車や大学の構内で、AIメガネを常時かけている（小さなLED点灯のみ）。', 'You wear AI glasses on your commute and on campus. A small LED is the only visible signal.')
     },
     {
       id: 'S3',
       num: '03',
-      title: '恋人とのデートで録音・メガネカメラ',
-      shortTitle: '恋人とのデートで録音・メガネカメラ',
-      desc: '恋人とのデートの会話や風景を、録音ウェアラブルやAIメガネで自分のAIに残す（非公開メモ限定）。'
+      title: t('恋人とのデートで録音・メガネカメラ', 'Recording on a date'),
+      shortTitle: t('恋人とのデートで録音・メガネカメラ', 'Recording on a date'),
+      desc: t('恋人とのデートの会話や風景を、録音ウェアラブルやAIメガネで自分のAIに残す（非公開メモ限定）。', 'You use a recorder or AI glasses to save conversations and scenes from a date as private AI notes.')
     }
   ];
 
@@ -205,24 +207,24 @@
     {
       id: 'f01',
       num: '01',
-      phase: '導入',
+      phase: t('導入', 'Introduction'),
       phaseCls: 'p-intro',
-      title: '「俺のコンテキスト」に、あなたも入っている',
+      title: t('「俺のコンテキスト」に、あなたも入っている', '“My Context” Includes You'),
       render: function () {
         return (
           '<div class="frame-center f01-wrap">' +
             '<h1 class="f01-title" data-in="rise" data-delay="80">' +
-              '<span class="line">「俺のコンテキスト」に、</span>' +
-              '<span class="line"><span class="ul-w">あなたも入っている</span></span>' +
+              '<span class="line">' + t('「俺のコンテキスト」に、', '“My Context”') + '</span>' +
+              '<span class="line"><span class="ul-w">' + t('あなたも入っている', 'Includes You') + '</span></span>' +
             '</h1>' +
             '<p class="f01-sub" data-in="rise" data-delay="170">' +
-              'パーソナルAI・ウェアラブルと「同意していない他人」' +
+              t('パーソナルAI・ウェアラブルと「同意していない他人」', 'Personal AI, Wearables, and Bystander Consent') +
             '</p>' +
             '<div class="f01-byline" data-in="fade" data-delay="250">' +
               '<div class="avatar-me sz-52" data-k="node-me">' +
-                '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
+                '<img src="assets/mori-icon.jpg" alt="' + t('前田 守海', 'Moriumi Maeda') + '">' +
               '</div>' +
-              '<span class="f01-name">前田 守海</span>' +
+              '<span class="f01-name">' + t('前田 守海', 'Moriumi Maeda') + '</span>' +
               '<span class="f01-dot" aria-hidden="true">·</span>' +
               '<span class="f01-date">2026.12.01</span>' +
             '</div>' +
@@ -235,19 +237,19 @@
     {
       id: 'f02',
       num: '02',
-      phase: '導入',
+      phase: t('導入', 'Introduction'),
       phaseCls: 'p-intro',
-      title: 'できるなら、自分のAIに生活のすべてを渡したい',
+      title: t('できるなら、自分のAIに生活のすべてを渡したい', 'I want to give my AI my entire life'),
       render: function () {
         return (
           '<div class="frame-center f02-wrap">' +
             '<div class="f02-avatar-slot">' +
               '<div class="avatar-me sz-168" data-k="node-me">' +
-                '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
+                '<img src="assets/mori-icon.jpg" alt="' + t('前田 守海', 'Moriumi Maeda') + '">' +
               '</div>' +
             '</div>' +
             '<h1 class="f02-main" data-in="rise" data-delay="120">' +
-              'できるなら、<br>自分のAIに <span class="hl hl-b">生活のすべて</span> を渡したい' +
+              t('できるなら、<br>自分のAIに <span class="hl hl-b">生活のすべて</span> を渡したい', 'If I could,<br>I’d give my AI <span class="hl hl-b">my entire life</span>') +
             '</h1>' +
           '</div>'
         );
@@ -258,10 +260,10 @@
     {
       id: 'f03',
       num: '03',
-      phase: '構造 1',
+      phase: t('構造 1', 'Layer 1'),
       phaseCls: 'p-network',
       graphStep: 1,
-      title: '常駐AIエージェント層',
+      title: t('常駐AIエージェント層', 'Always-on AI agents'),
       render: function () { return ''; }
     },
 
@@ -269,10 +271,10 @@
     {
       id: 'f04',
       num: '04',
-      phase: '構造 2',
+      phase: t('構造 2', 'Layer 2'),
       phaseCls: 'p-network',
       graphStep: 2,
-      title: 'デジタル全連携',
+      title: t('デジタル全連携', 'Connected digital services'),
       render: function () { return ''; }
     },
 
@@ -280,10 +282,10 @@
     {
       id: 'f05',
       num: '05',
-      phase: '構造 3',
+      phase: t('構造 3', 'Layer 3'),
       phaseCls: 'p-network',
       graphStep: 3,
-      title: '物理ウェアラブル層',
+      title: t('物理ウェアラブル層', 'Wearable devices'),
       render: function () { return ''; }
     },
 
@@ -291,11 +293,11 @@
     {
       id: 'f06',
       num: '06',
-      phase: '反転',
+      phase: t('反転', 'Bystanders'),
       phaseCls: 'p-warn',
       isWarn: true,
       graphStep: 4,
-      title: '同意していない他人',
+      title: t('同意していない他人', 'People who never agreed'),
       render: function () { return ''; }
     },
 
@@ -303,24 +305,24 @@
     {
       id: 'f07',
       num: '07',
-      phase: '本質',
+      phase: t('本質', 'The shift'),
       phaseCls: 'p-warn',
-      title: '「個人データ」はもう個人だけのものじゃない',
+      title: t('「個人データ」はもう個人だけのものじゃない', 'Personal data is no longer just yours'),
       render: function () {
         return (
           '<div class="frame-pad f07-pad">' +
             '<div class="f07-inner">' +
               '<h1 class="f07-headline" data-in="rise" data-delay="80">' +
-                '「個人データ」は<br>もう個人だけのものじゃない。' +
+                t('「個人データ」は<br>もう個人だけのものじゃない。', 'Personal data<br>is no longer just yours.') +
               '</h1>' +
               '<div class="f07-contrast">' +
                 '<div class="f07-row" data-in="rise" data-delay="180">' +
-                  '<div class="f07-label">従来</div>' +
-                  '<div class="f07-stmt">1人の同意 ＝ 1人のデータ</div>' +
+                  '<div class="f07-label">' + t('従来', 'Before') + '</div>' +
+                  '<div class="f07-stmt">' + t('1人の同意 ＝ 1人のデータ', 'One person’s consent = their data') + '</div>' +
                 '</div>' +
                 '<div class="f07-row is-now" data-in="rise" data-delay="280">' +
-                  '<div class="f07-label">いま</div>' +
-                  '<div class="f07-stmt">1人の<span class="hl hl-a">「許可」</span> ＝ <span class="hl hl-w">周囲全員のデータ</span>を吸い込む</div>' +
+                  '<div class="f07-label">' + t('いま', 'Now') + '</div>' +
+                  '<div class="f07-stmt">' + t('1人の<span class="hl hl-a">「許可」</span> ＝ <span class="hl hl-w">周囲全員のデータ</span>を吸い込む', 'One person clicks <span class="hl hl-a">Allow</span> → <span class="hl hl-w">everyone’s data</span> gets collected') + '</div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -333,15 +335,15 @@
     {
       id: 'f08',
       num: '08',
-      phase: '問い',
+      phase: t('問い', 'Question'),
       phaseCls: 'p-global',
-      title: 'ルールは誰が決めて誰が止められる？',
+      title: t('ルールは誰が決めて誰が止められる？', 'Who sets the rules, and who can say stop?'),
       render: function () {
         return (
           '<div class="frame-center">' +
             '<h1 class="f08-q" data-in="rise" data-delay="100">' +
-              'ルールは誰が決めて<br>' +
-              '<span class="ul-w">誰が止められる？</span>' +
+              t('ルールは誰が決めて<br>', 'Who sets the rules?<br>') +
+              '<span class="ul-w">' + t('誰が止められる？', 'Who can say stop?') + '</span>' +
             '</h1>' +
           '</div>'
         );
@@ -352,37 +354,37 @@
     {
       id: 'f09',
       num: '09',
-      phase: '米国',
+      phase: t('米国', 'US'),
       phaseCls: 'p-global',
-      title: '米国：製品を生む国のねじれ',
+      title: t('米国：製品を生む国のねじれ', 'US — A market with conflicting rules'),
       render: function () {
         return (
           '<div class="frame-pad reg-frame tone-b">' +
             '<header class="reg-head tone-b" data-in="rise" data-delay="40">' +
               '<div class="reg-title-group">' +
-                '<div class="reg-code tone-b" data-k="reg-us">米国</div>' +
-                '<div class="reg-sub-ja">製品を生む国の「ねじれ」</div>' +
+                '<div class="reg-code tone-b" data-k="reg-us">' + t('米国', 'US') + '</div>' +
+                '<div class="reg-sub-ja">' + t('製品を生む国の「ねじれ」', 'A market with conflicting rules') + '</div>' +
               '</div>' +
-              '<div class="reg-badge tone-b">市場優先 ＋ 事後訴訟</div>' +
+              '<div class="reg-badge tone-b">' + t('市場優先 ＋ 事後訴訟', 'Market first, litigation later') + '</div>' +
             '</header>' +
             '<div class="reg-grid-2">' +
               '<section class="reg-col" data-in="rise" data-delay="140">' +
                 '<div class="reg-num tone-b">01</div>' +
-                '<h2 class="reg-col-title">規約で責任は<span class="hl hl-b">「使う本人」に丸投げ</span></h2>' +
-                '<p class="reg-body">「録音の許可を相手から取るのは使う本人の責任」と規約に明記。</p>' +
-                '<p class="reg-body">メーカーは便利な道具を先に広げ、現場のトラブルは個人の自己責任になる。</p>' +
-                '<div class="reg-ref">Plaud 利用規約・ウェアラブル各社規約</div>' +
+                '<h2 class="reg-col-title">' + t('規約で責任は<span class="hl hl-b">「使う本人」に丸投げ', 'Terms shift responsibility <span class="hl hl-b">to the user') + '</span></h2>' +
+                '<p class="reg-body">' + t('「録音の許可を相手から取るのは使う本人の責任」と規約に明記。', 'The terms put the duty to get permission before recording on the person using the device.') + '</p>' +
+                '<p class="reg-body">' + t('メーカーは便利な道具を先に広げ、現場のトラブルは個人の自己責任になる。', 'Manufacturers roll out convenient tools, while users are left to handle disputes.') + '</p>' +
+                '<div class="reg-ref">' + t('Plaud 利用規約・ウェアラブル各社規約', 'Plaud and other wearable terms of service') + '</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="240">' +
                 '<div class="reg-num tone-b">02</div>' +
-                '<h2 class="reg-col-title">州によって<span class="hl hl-w">「OK」と「違法」</span>が真逆</h2>' +
-                '<p class="reg-body">35以上の州では「自分が会話に入っていれば無断録音OK」。</p>' +
-                '<p class="reg-body">でも OpenAI や Meta のあるカリフォルニア州など約11〜13州では<strong>「全員の同意がないと違法」</strong>。声の特徴（声紋）も州法（<strong>BIPA</strong>）で厳しく規制される。</p>' +
-                '<div class="reg-ref">米国連邦法 18 U.S.C. &sect; 2511 / CA州刑法632条 / IL州 BIPA</div>' +
+                '<h2 class="reg-col-title">' + t('州によって<span class="hl hl-w">「OK」と「違法」</span>が真逆', 'What’s legal <span class="hl hl-w">depends on the state</span>') + '</h2>' +
+                '<p class="reg-body">' + t('35以上の州では「自分が会話に入っていれば無断録音OK」。', 'In 35 or more states, one party’s consent generally suffices to record a conversation.') + '</p>' +
+                '<p class="reg-body">' + t('でも OpenAI や Meta のあるカリフォルニア州など約11〜13州では<strong>「全員の同意がないと違法」</strong>。声の特徴（声紋）も州法（<strong>BIPA</strong>）で厳しく規制される。', 'Around 11–13 states, including California, require <strong>all-party consent</strong> in certain situations. Illinois’s <strong>BIPA</strong> also regulates voiceprints.') + '</p>' +
+                '<div class="reg-ref">' + t('米国連邦法 18 U.S.C. &sect; 2511 / CA州刑法632条 / IL州 BIPA', '18 U.S.C. &sect; 2511 / California Penal Code &sect; 632 / Illinois BIPA') + '</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="320">' +
-              '<span>背景：新しい技術を先に広め、問題が起きたら州法や裁判で後から決着をつける文化。</span>' +
+              '<span>' + t('背景：新しい技術を先に広め、問題が起きたら州法や裁判で後から決着をつける文化。', 'Context: New technologies spread first. State laws and courts address disputes as they arise.') + '</span>' +
             '</footer>' +
           '</div>'
         );
@@ -395,39 +397,39 @@
       num: '10',
       phase: 'EU',
       phaseCls: 'p-global',
-      title: 'EU：権利で先に縛る',
+      title: t('EU：権利で先に縛る', 'EU — Rights set limits up front'),
       render: function () {
         return (
           '<div class="frame-pad reg-frame tone-a">' +
             '<header class="reg-head tone-a" data-in="rise" data-delay="40">' +
               '<div class="reg-title-group">' +
                 '<div class="reg-code tone-a" data-k="reg-eu">EU</div>' +
-                '<div class="reg-sub-ja">基本権と GDPR で「入口」から縛る</div>' +
+                '<div class="reg-sub-ja">' + t('基本権と GDPR で「入口」から縛る', 'Fundamental rights and GDPR set limits up front') + '</div>' +
               '</div>' +
-              '<div class="reg-badge tone-a">HmbBfDI · 2026年9月検証 / 11月指針</div>' +
+              '<div class="reg-badge tone-a">' + t('HmbBfDI · 2026年9月検証 / 11月指針', 'HmbBfDI · Sept. 2026 review / Nov. guidance') + '</div>' +
             '</header>' +
             '<div class="reg-grid-3">' +
               '<section class="reg-col" data-in="rise" data-delay="130">' +
                 '<div class="reg-num tone-a">01</div>' +
-                '<h2 class="reg-col-title">街中での日常撮影は原則アウト</h2>' +
-                '<p class="reg-body">ドイツのデータ保護当局（HmbBfDI・2026年9月）は、公共の場で Ray-Ban Meta を普段使いする正当な理由は「ほぼ無い」と判断した。</p>' +
-                '<div class="reg-ref">GDPR 第6条（処理の適法性）</div>' +
+                '<h2 class="reg-col-title">' + t('街中での日常撮影は原則アウト', 'Casual filming in public is hard to justify') + '</h2>' +
+                '<p class="reg-body">' + t('ドイツのデータ保護当局（HmbBfDI・2026年9月）は、公共の場で Ray-Ban Meta を普段使いする正当な理由は「ほぼ無い」と判断した。', 'Hamburg’s data protection authority found little justification for routine use of Ray-Ban Meta glasses in public.') + '</p>' +
+                '<div class="reg-ref">' + t('GDPR 第6条（処理の適法性）', 'GDPR Article 6 (lawfulness of processing)') + '</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="210">' +
                 '<div class="reg-num tone-a">02</div>' +
-                '<h2 class="reg-col-title">クラウドAIに送ると<br><span class="hl hl-w">「私的メモ」扱いにならない</span></h2>' +
-                '<p class="reg-body">家族や親しい友人だけの個人利用は規制が緩いが、他人が映ったデータをクラウドAIに送ったりSNSに出した瞬間に、その例外は消える。</p>' +
-                '<div class="reg-ref">GDPR 第2条2項(c)（家庭内例外の限界）</div>' +
+                '<h2 class="reg-col-title">' + t('クラウドAIに送ると<br><span class="hl hl-w">「私的メモ」扱いにならない', 'Cloud AI can take recordings <span class="hl hl-w">outside private use') + '</span></h2>' +
+                '<p class="reg-body">' + t('家族や親しい友人だけの個人利用は規制が緩いが、他人が映ったデータをクラウドAIに送ったりSNSに出した瞬間に、その例外は消える。', 'The household exemption can cover use among family and close friends. Uploading footage of others to cloud AI or social media can take it outside that exemption.') + '</p>' +
+                '<div class="reg-ref">' + t('GDPR 第2条2項(c)（家庭内例外の限界）', 'GDPR Article 2(2)(c) (household exemption)') + '</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="290">' +
                 '<div class="reg-num tone-a">03</div>' +
-                '<h2 class="reg-col-title">光るLEDだけでは不十分・<br><span class="hl hl-a">かける本人にも責任</span></h2>' +
-                '<p class="reg-body">眼鏡の小さなLEDランプは昼間だと気づかれない。EUではメーカーだけでなく、<strong>眼鏡をかけている個人自身にもデータ管理の責任</strong>がかかる。</p>' +
-                '<div class="reg-ref">HmbBfDI チェックリスト（2026年11月）</div>' +
+                '<h2 class="reg-col-title">' + t('光るLEDだけでは不十分・<br><span class="hl hl-a">かける本人にも責任', 'An LED alone is insufficient. <span class="hl hl-a">Wearers have duties too.') + '</span></h2>' +
+                '<p class="reg-body">' + t('眼鏡の小さなLEDランプは昼間だと気づかれない。EUではメーカーだけでなく、<strong>眼鏡をかけている個人自身にもデータ管理の責任</strong>がかかる。', 'A tiny LED is easy to miss in daylight. Under EU rules, <strong>wearers can also be responsible for the data they collect</strong>.') + '</p>' +
+                '<div class="reg-ref">' + t('HmbBfDI チェックリスト（2026年11月）', 'HmbBfDI checklist (November 2026)') + '</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="350">' +
-              '<span>背景：監視社会の歴史から、便利さより先に市民の権利を守るルールを置く文化。</span>' +
+              '<span>' + t('背景：監視社会の歴史から、便利さより先に市民の権利を守るルールを置く文化。', 'Context: Europe’s history of surveillance informs rules that protect rights up front.') + '</span>' +
             '</footer>' +
           '</div>'
         );
@@ -438,37 +440,37 @@
     {
       id: 'f11',
       num: '11',
-      phase: '日本',
+      phase: t('日本', 'Japan'),
       phaseCls: 'p-global',
-      title: '日本：法は空白、「空気」が効かない',
+      title: t('日本：法は空白、「空気」が効かない', 'Japan — Legal gaps and the limits of etiquette'),
       render: function () {
         return (
           '<div class="frame-pad reg-frame tone-p">' +
             '<header class="reg-head tone-p" data-in="rise" data-delay="40">' +
               '<div class="reg-title-group">' +
-                '<div class="reg-code tone-p" data-k="reg-jp">日本</div>' +
-                '<div class="reg-sub-ja">法は空白、「空気」のブレーキが効かない</div>' +
+                '<div class="reg-code tone-p" data-k="reg-jp">' + t('日本', 'Japan') + '</div>' +
+                '<div class="reg-sub-ja">' + t('法は空白、「空気」のブレーキが効かない', 'Legal gaps and the limits of etiquette') + '</div>' +
               '</div>' +
-              '<div class="reg-badge tone-p">法の空白 ＋ 空気の規範</div>' +
+              '<div class="reg-badge tone-p">' + t('法の空白 ＋ 空気の規範', 'Legal gaps and social norms') + '</div>' +
             '</header>' +
             '<div class="reg-grid-2">' +
               '<section class="reg-col" data-in="rise" data-delay="140">' +
                 '<div class="reg-num tone-p">01</div>' +
-                '<h2 class="reg-col-title">個人情報保護法は<span class="hl hl-p">「会社・お店」向け</span></h2>' +
-                '<p class="reg-body">日本の個人情報保護法（APPI）が主に縛るのは会社などの事業者。個人が自分のAIに友人との会話やSlackを取り込む行為は、<strong>法律のすき間（グレーゾーン）</strong>になっている。</p>' +
-                '<p class="reg-body">当事者間の秘密録音もそれだけで即犯罪にはなりにくく、後から民事トラブルになる構造。</p>' +
-                '<div class="reg-ref">個人情報保護法（APPI） / 民事プライバシー判例</div>' +
+                '<h2 class="reg-col-title">' + t('個人情報保護法は<span class="hl hl-p">「会社・お店」向け', 'The APPI mainly applies <span class="hl hl-p">to businesses') + '</span></h2>' +
+                '<p class="reg-body">' + t('日本の個人情報保護法（APPI）が主に縛るのは会社などの事業者。個人が自分のAIに友人との会話やSlackを取り込む行為は、<strong>法律のすき間（グレーゾーン）</strong>になっている。', 'Japan’s Act on the Protection of Personal Information (APPI) mainly governs businesses. Feeding private conversations or Slack messages into personal AI can fall into a <strong>legal gray area</strong>.') + '</p>' +
+                '<p class="reg-body">' + t('当事者間の秘密録音もそれだけで即犯罪にはなりにくく、後から民事トラブルになる構造。', 'Secretly recording a conversation you take part in can lead to a civil dispute later.') + '</p>' +
+                '<div class="reg-ref">' + t('個人情報保護法（APPI） / 民事プライバシー判例', 'APPI / Civil privacy case law') + '</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="240">' +
                 '<div class="reg-num tone-p">02</div>' +
-                '<h2 class="reg-col-title">日本お得意の「空気」が<br><span class="hl hl-w">見えない記録に効かない</span></h2>' +
-                '<p class="reg-body">スマホのシャッター音や「電車でカメラを向けない」など、日本は強いマナーがブレーキ役だった。</p>' +
-                '<p class="reg-body">でも <strong>Slack の裏側の自動巡回や眼鏡・キーホルダー型AI</strong> には音も視線もないので、そのブレーキが空振りする。</p>' +
-                '<div class="reg-ref">強制シャッター音規範 vs. 見えない記録</div>' +
+                '<h2 class="reg-col-title">' + t('日本お得意の「空気」が<br><span class="hl hl-w">見えない記録に効かない', 'Social cues fail when <span class="hl hl-w">recording is invisible') + '</span></h2>' +
+                '<p class="reg-body">' + t('スマホのシャッター音や「電車でカメラを向けない」など、日本は強いマナーがブレーキ役だった。', 'Shutter sounds and etiquette against pointing cameras at people on trains have discouraged intrusive recording.') + '</p>' +
+                '<p class="reg-body">' + t('でも <strong>Slack の裏側の自動巡回や眼鏡・キーホルダー型AI</strong> には音も視線もないので、そのブレーキが空振りする。', 'Those cues are missing when <strong>AI scans Slack in the background or quietly records from glasses or a keychain</strong>.') + '</p>' +
+                '<div class="reg-ref">' + t('強制シャッター音規範 vs. 見えない記録', 'Shutter sounds and invisible recording') + '</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="320">' +
-              '<span>背景：法律のすき間を「周囲への気遣い」で埋めてきたが、外から見えない常駐AIには通じない。</span>' +
+              '<span>' + t('背景：法律のすき間を「周囲への気遣い」で埋めてきたが、外から見えない常駐AIには通じない。', 'Context: Consideration for others has helped fill gaps in the law. Always-on AI makes it harder to tell when to speak up.') + '</span>' +
             '</footer>' +
           '</div>'
         );
@@ -479,48 +481,48 @@
     {
       id: 'f12',
       num: '12',
-      phase: '比較',
+      phase: t('比較', 'Comparison'),
       phaseCls: 'p-global',
-      title: '3地域の構造のちがいと、共通の穴',
+      title: t('3地域の構造のちがいと、共通の穴', 'Three approaches, one shared gap'),
       render: function () {
         return (
           '<div class="frame-pad">' +
-            '<h1 class="f12-title" data-in="rise" data-delay="60">3地域の構造のちがいと、共通の穴</h1>' +
+            '<h1 class="f12-title" data-in="rise" data-delay="60">' + t('3地域の構造のちがいと、共通の穴', 'Three approaches, one shared gap') + '</h1>' +
             '<div class="matrix-card" data-in="rise" data-delay="140">' +
               '<table class="matrix">' +
                 '<thead>' +
                   '<tr>' +
-                    '<th>項目</th>' +
-                    '<th class="th-us" data-k="reg-us">米国</th>' +
+                    '<th>' + t('項目', 'Aspect') + '</th>' +
+                    '<th class="th-us" data-k="reg-us">' + t('米国', 'US') + '</th>' +
                     '<th class="th-eu" data-k="reg-eu">EU</th>' +
-                    '<th class="th-jp" data-k="reg-jp">日本</th>' +
+                    '<th class="th-jp" data-k="reg-jp">' + t('日本', 'Japan') + '</th>' +
                   '</tr>' +
                 '</thead>' +
                 '<tbody>' +
                   '<tr>' +
-                    '<th>法的ブレーキ</th>' +
-                    '<td>連邦・35以上の州は一方同意。<br><strong>CA・IL等 11〜13州</strong>は全当事者同意＆声紋は BIPA 規制。</td>' +
-                    '<td><strong>GDPR</strong> で公共撮影・クラウドAI処理に厳格な法的根拠と透明性を要求（HmbBfDI 2026）。</td>' +
-                    '<td><strong>APPI は事業者中心</strong>。個人の私的AI取り込みは法的空白／秘密録音は事後の民事判断。</td>' +
+                    '<th>' + t('法的ブレーキ', 'Legal limits') + '</th>' +
+                    '<td>' + t('連邦・35以上の州は一方同意。<br><strong>CA・IL等 11〜13州</strong>は全当事者同意＆声紋は BIPA 規制。', 'Federal law and 35+ states generally allow one-party consent. <strong>About 11–13 states</strong> require all-party consent in certain cases. Illinois BIPA covers voiceprints.') + '</td>' +
+                    '<td>' + t('<strong>GDPR</strong> で公共撮影・クラウドAI処理に厳格な法的根拠と透明性を要求（HmbBfDI 2026）。', 'The <strong>GDPR</strong> requires a lawful basis and transparency for public filming and cloud AI processing (HmbBfDI 2026).') + '</td>' +
+                    '<td>' + t('<strong>APPI は事業者中心</strong>。個人の私的AI取り込みは法的空白／秘密録音は事後の民事判断。', 'The <strong>APPI focuses on businesses</strong>. Private AI use falls into a gray area. Covert recording can lead to civil claims.') + '</td>' +
                   '</tr>' +
                   '<tr>' +
-                    '<th>責任の所在</th>' +
-                    '<td>利用規約で<strong>ユーザー個人へ委譲</strong>＋事後訴訟で調整。</td>' +
-                    '<td>製品側に加え、<strong>装着する個人もデータ管理者</strong>になり得る。</td>' +
-                    '<td>明確な事前ルール不在のまま、<strong>「マナー・空気」</strong>任せ。</td>' +
+                    '<th>' + t('責任の所在', 'Who is responsible?') + '</th>' +
+                    '<td>' + t('利用規約で<strong>ユーザー個人へ委譲</strong>＋事後訴訟で調整。', 'Terms shift duties to <strong>individual users</strong>. Disputes can go to court.') + '</td>' +
+                    '<td>' + t('製品側に加え、<strong>装着する個人もデータ管理者</strong>になり得る。', 'Both manufacturers and <strong>individual wearers</strong> can be data controllers.') + '</td>' +
+                    '<td>' + t('明確な事前ルール不在のまま、<strong>「マナー・空気」</strong>任せ。', 'With few clear rules up front, <strong>etiquette and social cues</strong> do much of the work.') + '</td>' +
                   '</tr>' +
                   '<tr>' +
-                    '<th>背景と特徴</th>' +
-                    '<td>イノベーション優先の市場設計と、州ごとの規制ねじれ。</td>' +
-                    '<td>基本的人権の事前保護モデル（ただし現場の執行は難題）。</td>' +
-                    '<td>シャッター音型の強い社会規範が、<strong>見えない記録では空振り</strong>。</td>' +
+                    '<th>' + t('背景と特徴', 'Context') + '</th>' +
+                    '<td>' + t('イノベーション優先の市場設計と、州ごとの規制ねじれ。', 'An innovation-first market with different state laws.') + '</td>' +
+                    '<td>' + t('基本的人権の事前保護モデル（ただし現場の執行は難題）。', 'Rules protect fundamental rights up front. Enforcement remains difficult.') + '</td>' +
+                    '<td>' + t('シャッター音型の強い社会規範が、<strong>見えない記録では空振り</strong>。', 'Social cues such as shutter sounds fail when <strong>recording is invisible</strong>.') + '</td>' +
                   '</tr>' +
                 '</tbody>' +
               '</table>' +
             '</div>' +
             '<div class="f12-hole" data-in="pop" data-delay="250">' +
-              '<span class="f12-hole-tag">共通の穴</span>' +
-              '<div class="f12-hole-text">どの国でも、巻き込まれる第三者には「気づく手段」も「止める手段」もない。</div>' +
+              '<span class="f12-hole-tag">' + t('共通の穴', 'Shared gap') + '</span>' +
+              '<div class="f12-hole-text">' + t('どの国でも、巻き込まれる第三者には「気づく手段」も「止める手段」もない。', 'Across all three regions, bystanders often have no practical way to notice or stop collection.') + '</div>' +
             '</div>' +
           '</div>'
         );
@@ -531,34 +533,34 @@
     {
       id: 'f13',
       num: '13',
-      phase: '立場',
+      phase: t('立場', 'Design'),
       phaseCls: 'p-warn',
-      title: '「巻き込まれる隣人」中心の設計へ',
+      title: t('「巻き込まれる隣人」中心の設計へ', 'Designing for bystanders'),
       render: function () {
         return (
           '<div class="frame-pad f13-pad">' +
             '<div class="f13-cols">' +
               '<section class="f13-box is-benefit" data-in="rise" data-delay="80">' +
-                '<div class="f13-box-pill">確かな恩恵</div>' +
+                '<div class="f13-box-pill">' + t('確かな恩恵', 'Real benefits') + '</div>' +
                 '<ul class="f13-list">' +
-                  '<li>記憶・整理・事務の認知負荷を大きく下げる</li>' +
-                  '<li>視覚・聴覚・記憶の障害支援として切実な価値がある</li>' +
+                  '<li>' + t('記憶・整理・事務の認知負荷を大きく下げる', 'Less mental effort spent remembering, organizing, and doing admin') + '</li>' +
+                  '<li>' + t('視覚・聴覚・記憶の障害支援として切実な価値がある', 'Accessibility support for people with vision, hearing, or memory disabilities') + '</li>' +
                 '</ul>' +
               '</section>' +
               '<section class="f13-box is-overlooked" data-in="rise" data-delay="160">' +
-                '<div class="f13-box-pill">見落とされる自由</div>' +
+                '<div class="f13-box-pill">' + t('見落とされる自由', 'Freedoms at risk') + '</div>' +
                 '<ul class="f13-list">' +
-                  '<li>記録されずに雑談し、弱音や未完成の考えを言える自由</li>' +
-                  '<li>巻き込まれる側が気づけず・断れない構造的な非対称</li>' +
+                  '<li>' + t('記録されずに雑談し、弱音や未完成の考えを言える自由', 'Room to chat, be vulnerable, and think aloud without being recorded') + '</li>' +
+                  '<li>' + t('巻き込まれる側が気づけず・断れない構造的な非対称', 'Bystanders may have no way to notice or refuse collection') + '</li>' +
                 '</ul>' +
               '</section>' +
             '</div>' +
             '<div class="f13-position" data-in="rise" data-delay="260">' +
-              '<p class="f13-pre">全面禁止は非現実的。マナー任せも必ず破綻する。</p>' +
+              '<p class="f13-pre">' + t('全面禁止は非現実的。マナー任せも必ず破綻する。', 'A blanket ban is impractical, and etiquette alone cannot carry the burden.') + '</p>' +
               '<h2 class="f13-claim">' +
-                '<span class="f13-strike">「使う人」中心</span>' +
+                '<span class="f13-strike">' + t('「使う人」中心', 'User-centered') + '</span>' +
                 '<span class="f13-arrow">&rarr;</span>' +
-                '<span class="hl hl-w">「巻き込まれる隣人」中心</span> の設計へ。' +
+                '<span class="hl hl-w">' + t('「巻き込まれる隣人」中心</span> の設計へ。', 'Bystander-centered</span> design') +
               '</h2>' +
             '</div>' +
           '</div>'
@@ -570,33 +572,33 @@
     {
       id: 'f14',
       num: '14',
-      phase: 'ワーク',
+      phase: t('ワーク', 'Workshop'),
       phaseCls: 'p-workshop',
-      title: 'あなたの「線」はどこ？（15分）',
+      title: t('あなたの「線」はどこ？（15分）', 'Where do you draw the line? (15 min)'),
       render: function () {
         return (
           '<div class="frame-center">' +
-            '<h1 class="f14-title" data-in="rise" data-delay="80">あなたの「線」はどこ？</h1>' +
-            '<p class="f14-sub" data-in="rise" data-delay="160">ここからは全員で線を引く（15分）</p>' +
+            '<h1 class="f14-title" data-in="rise" data-delay="80">' + t('あなたの「線」はどこ？', 'Where do you draw the line?') + '</h1>' +
+            '<p class="f14-sub" data-in="rise" data-delay="160">' + t('ここからは全員で線を引く（15分）', 'Let’s draw the line together (15 min)') + '</p>' +
             '<div class="f14-badges">' +
               '<div class="f14-badge is-ok" data-in="pop" data-delay="220">' +
                 '<div class="f14-mark">○</div>' +
                 '<div class="f14-btitle">OK</div>' +
-                '<div class="f14-bdesc">そのまま使ってよい</div>' +
+                '<div class="f14-bdesc">' + t('そのまま使ってよい', 'Okay as it is') + '</div>' +
               '</div>' +
               '<div class="f14-badge is-cond" data-in="pop" data-delay="290">' +
                 '<div class="f14-mark">△</div>' +
-                '<div class="f14-btitle">条件つき</div>' +
-                '<div class="f14-bdesc">合図・同意・制限があれば</div>' +
+                '<div class="f14-btitle">' + t('条件つき', 'Conditional') + '</div>' +
+                '<div class="f14-bdesc">' + t('合図・同意・制限があれば', 'With notice, consent, or limits') + '</div>' +
               '</div>' +
               '<div class="f14-badge is-ng" data-in="pop" data-delay="360">' +
                 '<div class="f14-mark">×</div>' +
                 '<div class="f14-btitle">NG</div>' +
-                '<div class="f14-bdesc">巻き込まれるのは嫌・禁止</div>' +
+                '<div class="f14-bdesc">' + t('巻き込まれるのは嫌・禁止', 'I would object to being included') + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="f14-flow" data-in="fade" data-delay="440">' +
-              '3つの場面で投票して議論しよう' +
+              t('3つの場面で投票して議論しよう', 'Vote and discuss three scenarios') +
             '</div>' +
           '</div>'
         );
@@ -607,10 +609,10 @@
     {
       id: 'f15',
       num: '15',
-      phase: '投票',
+      phase: t('投票', 'Vote'),
       phaseCls: 'p-workshop',
       interactive: true,
-      title: '3つのリアル場面',
+      title: t('3つのリアル場面', 'Three everyday scenarios'),
       render: function () {
         var cardsHtml = SCENARIOS.map(function (s, idx) {
           var v = wsState.votes[s.id];
@@ -622,33 +624,33 @@
 
           return (
             '<article class="s-card' + (focused ? ' is-focused' : '') + '" data-slot="' + idx + '" data-sid="' + s.id + '" data-in="rise" data-delay="' + (60 + idx * 65) + '">' +
-              '<div class="s-card-head" data-action="focus" data-sid="' + s.id + '" title="クリックで議論中フォーカス切替">' +
+              '<div class="s-card-head" data-action="focus" data-sid="' + s.id + t('" title="クリックで議論中フォーカス切替">', '" title="Click to focus this discussion">') +
                 '<div class="s-meta">' +
                   '<span class="s-id">' + s.num + '</span>' +
-                  '<span class="s-focus-pill">' + (focused ? '● 議論中' : 'フォーカス') + '</span>' +
+                  '<span class="s-focus-pill">' + (focused ? t('● 議論中', '● Discussing') : t('フォーカス', 'Focus')) + '</span>' +
                 '</div>' +
                 '<h2 class="s-title">' + escapeHtml(s.title) + '</h2>' +
                 '<p class="s-desc">' + escapeHtml(s.desc) + '</p>' +
               '</div>' +
               '<div class="s-controls">' +
                 '<div class="s-btns">' +
-                  '<button type="button" class="vote-btn v-ok" data-action="vote" data-sid="' + s.id + '" data-choice="ok" title="左クリック +1 / 右クリックまたはShift+クリック -1">' +
+                  '<button type="button" class="vote-btn v-ok" data-action="vote" data-sid="' + s.id + t('" data-choice="ok" title="左クリック +1 / 右クリックまたはShift+クリック -1">', '" data-choice="ok" title="Click +1 / Right-click or Shift-click −1">') +
                     '<span class="v-sym">○</span><span class="v-cnt">' + v.ok + '</span>' +
                   '</button>' +
-                  '<button type="button" class="vote-btn v-cond" data-action="vote" data-sid="' + s.id + '" data-choice="cond" title="左クリック +1 / 右クリックまたはShift+クリック -1">' +
+                  '<button type="button" class="vote-btn v-cond" data-action="vote" data-sid="' + s.id + t('" data-choice="cond" title="左クリック +1 / 右クリックまたはShift+クリック -1">', '" data-choice="cond" title="Click +1 / Right-click or Shift-click −1">') +
                     '<span class="v-sym">△</span><span class="v-cnt">' + v.cond + '</span>' +
                   '</button>' +
-                  '<button type="button" class="vote-btn v-ng" data-action="vote" data-sid="' + s.id + '" data-choice="ng" title="左クリック +1 / 右クリックまたはShift+クリック -1">' +
+                  '<button type="button" class="vote-btn v-ng" data-action="vote" data-sid="' + s.id + t('" data-choice="ng" title="左クリック +1 / 右クリックまたはShift+クリック -1">', '" data-choice="ng" title="Click +1 / Right-click or Shift-click −1">') +
                     '<span class="v-sym">×</span><span class="v-cnt">' + v.ng + '</span>' +
                   '</button>' +
                 '</div>' +
                 '<div class="s-bar-wrap">' +
-                  '<div class="s-bar" aria-label="投票比率">' +
+                  '<div class="s-bar" aria-label="' + t('投票比率', 'Vote distribution') + '">' +
                     '<div class="s-seg seg-ok" style="width:' + pOk.toFixed(1) + '%"></div>' +
                     '<div class="s-seg seg-cond" style="width:' + pCond.toFixed(1) + '%"></div>' +
                     '<div class="s-seg seg-ng" style="width:' + pNg.toFixed(1) + '%"></div>' +
                   '</div>' +
-                  '<span class="s-total">計 ' + total + '</span>' +
+                  '<span class="s-total">' + t('計 ', 'Total ') + total + '</span>' +
                 '</div>' +
               '</div>' +
             '</article>'
@@ -658,10 +660,10 @@
         return (
           '<div class="ws-pad">' +
             '<header class="ws-head">' +
-              '<h1 class="ws-title">3つのリアル場面 &mdash; あなたの「線」はどこ？</h1>' +
+              '<h1 class="ws-title">' + t('3つのリアル場面 &mdash; あなたの「線」はどこ？', 'Three everyday scenarios &mdash; Where do you draw the line?') + '</h1>' +
               '<div class="ws-tools">' +
-                '<span class="ws-hint">左クリック +1 · 右クリック / Shift -1 · カード上部でフォーカス</span>' +
-                '<button type="button" class="ws-reset-btn" data-action="reset-votes">全リセット</button>' +
+                '<span class="ws-hint">' + t('左クリック +1 · 右クリック / Shift -1 · カード上部でフォーカス', 'Click +1 · Right-click or Shift-click −1 · Click card heading to focus') + '</span>' +
+                '<button type="button" class="ws-reset-btn" data-action="reset-votes">' + t('全リセット', 'Reset all') + '</button>' +
               '</div>' +
             '</header>' +
             '<div class="s-grid' + (wsState.focusScenario ? ' has-focus' : '') + '">' +
@@ -679,9 +681,9 @@
     {
       id: 'f16',
       num: '16',
-      phase: '振り返り',
+      phase: t('振り返り', 'Reflection'),
       phaseCls: 'p-closing',
-      title: '投票結果 ＆ 2つの問い',
+      title: t('投票結果 ＆ 2つの問い', 'Vote results and two questions'),
       render: function () {
         var summaryHtml = SCENARIOS.map(function (s) {
           var v = wsState.votes[s.id] || { ok: 0, cond: 0, ng: 0 };
@@ -699,9 +701,9 @@
                 '<span class="f16-c is-ok">○ <strong>' + v.ok + '</strong></span>' +
                 '<span class="f16-c is-cond">△ <strong>' + v.cond + '</strong></span>' +
                 '<span class="f16-c is-ng">× <strong>' + v.ng + '</strong></span>' +
-                '<span class="f16-c-total">計 ' + total + '</span>' +
+                '<span class="f16-c-total">' + t('計 ', 'Total ') + total + '</span>' +
               '</div>' +
-              '<div class="f16-sum-bar" aria-label="投票比率">' +
+              '<div class="f16-sum-bar" aria-label="' + t('投票比率', 'Vote distribution') + '">' +
                 '<div class="s-seg seg-ok" style="width:' + pOk.toFixed(1) + '%"></div>' +
                 '<div class="s-seg seg-cond" style="width:' + pCond.toFixed(1) + '%"></div>' +
                 '<div class="s-seg seg-ng" style="width:' + pNg.toFixed(1) + '%"></div>' +
@@ -714,19 +716,19 @@
           '<div class="f16-wrap">' +
             '<section class="f16-summary" data-in="rise" data-delay="60">' +
               '<div class="f16-sum-head">' +
-                '<span class="f16-sum-pill">投票結果</span>' +
-                '<span class="f16-sum-sub">今日のクラスの「境界線」</span>' +
+                '<span class="f16-sum-pill">' + t('投票結果', 'Vote results') + '</span>' +
+                '<span class="f16-sum-sub">' + t('今日のクラスの「境界線」', 'Where our class drew the line') + '</span>' +
               '</div>' +
               '<div class="f16-sum-grid">' + summaryHtml + '</div>' +
             '</section>' +
             '<div class="f16-questions">' +
               '<div class="f17-item" data-in="rise" data-delay="140">' +
                 '<div class="f17-num">01</div>' +
-                '<h2 class="f17-q">30分前と比べて、自分の「境界線」は動いた？</h2>' +
+                '<h2 class="f17-q">' + t('30分前と比べて、自分の「境界線」は動いた？', 'Has your line moved since we started?') + '</h2>' +
               '</div>' +
               '<div class="f17-item" data-in="rise" data-delay="220">' +
                 '<div class="f17-num">02</div>' +
-                '<h2 class="f17-q">使わない隣人を守る設計は、何から始められる？</h2>' +
+                '<h2 class="f17-q">' + t('使わない隣人を守る設計は、何から始められる？', 'What is one design change that could protect bystanders?') + '</h2>' +
               '</div>' +
             '</div>' +
           '</div>'
@@ -738,19 +740,19 @@
     {
       id: 'f17',
       num: '17',
-      phase: '結び',
+      phase: t('結び', 'Closing'),
       phaseCls: 'p-closing',
-      title: '結び ＆ 一次資料・出典一覧',
+      title: t('結び ＆ 一次資料・出典一覧', 'Closing and references'),
       render: function () {
         var sources = getSourcesList();
         var shown = sources.slice(0, 8);
         var extraCount = Math.max(0, sources.length - shown.length);
 
         var cards = shown.map(function (src, idx) {
-          var metaLeft = [src.region || src.category || src.tag || '一次資料', src.year || src.date || '']
+          var metaLeft = [src.region || src.category || src.tag || t('一次資料', 'Primary source'), src.year || src.date || '']
             .filter(Boolean).join(' · ');
           var org = src.org || src.publisher || src.author || '';
-          var title = src.title || src.name || src.url || '出典';
+          var title = src.title || src.name || src.url || t('出典', 'Reference');
           var url = src.url || '#';
           return (
             '<a class="f18-src-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" data-in="rise" data-delay="' + (120 + idx * 40) + '">' +
@@ -768,19 +770,19 @@
           '<div class="f18-wrap">' +
             '<div class="f18-closing">' +
               '<div class="avatar-me sz-72" data-k="node-me">' +
-                '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
+                '<img src="assets/mori-icon.jpg" alt="' + t('前田 守海', 'Moriumi Maeda') + '">' +
               '</div>' +
               '<div>' +
-                '<h1 class="f18-title" data-in="rise" data-delay="60">「俺のコンテキスト」は、もう俺だけのものじゃない。</h1>' +
+                '<h1 class="f18-title" data-in="rise" data-delay="60">' + t('「俺のコンテキスト」は、もう俺だけのものじゃない。', '“My context” is no longer mine alone.') + '</h1>' +
                 '<p class="f18-next" data-in="fade" data-delay="150">' +
-                  '期末展示に向けて：この非対称な体験を、触って体感できる展示へ。' +
+                  t('期末展示に向けて：この非対称な体験を、触って体感できる展示へ。', 'For the final exhibition, let visitors experience this imbalance for themselves.') +
                 '</p>' +
               '</div>' +
             '</div>' +
             '<div class="f18-src-head" data-in="fade" data-delay="120">' +
-              '<span class="f18-src-label">一次資料・出典一覧</span>' +
+              '<span class="f18-src-label">' + t('一次資料・出典一覧', 'Primary sources and references') + '</span>' +
               '<span class="f18-src-count">' +
-                '全 ' + sources.length + ' 件' + (extraCount > 0 ? '（残り ' + extraCount + ' 件はメモ N の出典タブ）' : '（クリックで一次資料を開く）') +
+                t('全 ', 'Showing ') + sources.length + t(' 件', ' sources') + (extraCount > 0 ? t('（残り ', ' (see the other ') + extraCount + t(' 件はメモ N の出典タブ）', ' in Notes → Sources)') : t('（クリックで一次資料を開く）', ' (click to open a source)')) +
               '</span>' +
             '</div>' +
             '<div class="f18-src-grid">' + cards + '</div>' +
@@ -825,7 +827,7 @@
       if (segNg) segNg.style.width = pNg.toFixed(1) + '%';
 
       var totalEl = card.querySelector('.s-total');
-      if (totalEl) totalEl.textContent = '計 ' + total;
+      if (totalEl) totalEl.textContent = t('計 ', 'Total ') + total;
     }
 
     function updateFocusUI() {
@@ -835,7 +837,7 @@
         var isF = card.getAttribute('data-sid') === wsState.focusScenario;
         card.classList.toggle('is-focused', isF);
         var pill = card.querySelector('.s-focus-pill');
-        if (pill) pill.textContent = isF ? '● 議論中' : 'フォーカス';
+        if (pill) pill.textContent = isF ? t('● 議論中', '● Discussing') : t('フォーカス', 'Focus');
       });
     }
 
@@ -1161,7 +1163,7 @@
         '<div class="dn-block">' +
           '<div class="dn-label">SLIDE SUMMARY</div>' +
           '<div><strong>Frame ' + spec.num + '</strong>: ' + escapeHtml(spec.title) + '</div>' +
-          '<p style="margin:8px 0 0;color:var(--sub);font-size:13px;">data/sources-and-notes.js にこのフレームの詳細メモが定義されると自動で表示されます。</p>' +
+          '<p style="margin:8px 0 0;color:var(--sub);font-size:13px;">' + t('このフレームの詳細メモはありません。', 'No notes for this slide.') + '</p>' +
         '</div>'
       );
       return blocks.join('');
@@ -1252,7 +1254,7 @@
       );
     }
 
-    return blocks.length ? blocks.join('') : '<div class="dn-block">メモが空です。</div>';
+    return blocks.length ? blocks.join('') : '<div class="dn-block">' + t('メモが空です。', 'No notes for this slide.') + '</div>';
   }
 
   function renderScriptTab() {
@@ -1583,7 +1585,7 @@
 
     var ovTitle = overviewEl ? overviewEl.querySelector('.overview-title') : null;
     if (ovTitle) {
-      ovTitle.textContent = '全' + FRAMES.length + 'フレーム一覧';
+      ovTitle.textContent = t('全' + FRAMES.length + 'フレーム一覧', 'All ' + FRAMES.length + ' slides');
     }
 
     fitStage();

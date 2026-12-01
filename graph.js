@@ -11,6 +11,8 @@
 (function (global) {
   'use strict';
 
+  var t = global.DeckLanguage.t;
+
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var CANVAS_W = 1920;
   var CANVAS_H = 890;
@@ -28,7 +30,7 @@
 
   var STEP_STYLE = {
     1: {
-      caption: '自分のPCやクラウドに常駐し、24時間動き続けるパーソナルAI。',
+      caption: t('自分のPCやクラウドに常駐し、24時間動き続けるパーソナルAI。', 'Personal AI agents run around the clock on my computer or in the cloud.'),
       captionWarn: false,
       showAllow: false,
       mutedLayers: [],
@@ -47,7 +49,7 @@
       scaleY: 1.0
     },
     2: {
-      caption: 'これだけでも、めちゃくちゃ便利。',
+      caption: t('これだけでも、めちゃくちゃ便利。', 'Even this much is incredibly useful.'),
       captionWarn: false,
       showAllow: false,
       mutedLayers: [],
@@ -66,7 +68,7 @@
       scaleY: 1.0
     },
     3: {
-      caption: '飽き足らず、現実の会話も視界も全部渡したくなる。',
+      caption: t('飽き足らず、現実の会話も視界も全部渡したくなる。', 'Soon I want to share what I hear and see in real life too.'),
       captionWarn: false,
       showAllow: false,
       mutedLayers: [],
@@ -85,7 +87,7 @@
       scaleY: 1.0
     },
     4: {
-      caption: '自分は同意した。でも関わる他人は一言も同意していない',
+      caption: t('自分は同意した。でも関わる他人は一言も同意していない', 'I clicked Allow. The people around me never agreed.'),
       captionWarn: true,
       showAllow: true,
       mutedLayers: ['ai', 'digital', 'wearable'],
@@ -115,7 +117,7 @@
       id: 'me',
       layer: 'me',
       minStep: 1,
-      title: '前田 守海',
+      title: t('前田 守海', 'Moriumi Maeda'),
       avatar: 'assets/mori-icon.jpg',
       mass: 999,
       home: { x: 960, y: 440 }
@@ -127,7 +129,7 @@
       layer: 'ai',
       minStep: 1,
       title: 'Muse (μ)',
-      sub: 'Meta製・現在人気沸騰中！',
+      sub: t('Meta製・現在人気沸騰中！', 'Made by Meta · Surging in popularity!'),
       icon: 'assets/icons/muse.png',
       mass: 3.4,
       home: { x: 665, y: 290 },
@@ -138,7 +140,7 @@
       layer: 'ai',
       minStep: 1,
       title: 'OpenAI Dots',
-      sub: 'OpenAI製・GPTモデルが使える',
+      sub: t('OpenAI製・GPTモデルが使える', 'Made by OpenAI · Uses GPT models'),
       icon: 'assets/icons/dots.png',
       mass: 3.4,
       home: { x: 1265, y: 290 },
@@ -149,7 +151,7 @@
       layer: 'ai',
       minStep: 1,
       title: 'Hermes',
-      sub: 'ThinkPad X270 常駐',
+      sub: t('ThinkPad X270 常駐', 'Runs on a ThinkPad X270'),
       icon: 'assets/icons/hermes.png',
       mass: 3.4,
       home: { x: 690, y: 595 },
@@ -183,7 +185,7 @@
       id: 'drive',
       layer: 'digital',
       minStep: 2,
-      title: 'Gドライブ',
+      title: t('Gドライブ', 'Google Drive'),
       icon: 'assets/icons/drive.png',
       wClass: 'md',
       mass: 1.0,
@@ -193,7 +195,7 @@
       id: 'calendar',
       layer: 'digital',
       minStep: 2,
-      title: 'Gカレンダー',
+      title: t('Gカレンダー', 'Google Calendar'),
       icon: 'assets/icons/calendar.png',
       wClass: 'md',
       mass: 1.0,
@@ -204,7 +206,7 @@
       layer: 'digital',
       minStep: 2,
       title: 'Chrome',
-      tag: 'ブラウザ操作',
+      tag: t('ブラウザ操作', 'Browser'),
       icon: 'assets/icons/chrome.png',
       wClass: 'xl',
       mass: 1.0,
@@ -214,7 +216,7 @@
       id: 'moneyforward',
       layer: 'digital',
       minStep: 2,
-      title: 'マネーフォワード',
+      title: t('マネーフォワード', 'Money Forward'),
       icon: 'assets/icons/moneyforward.png',
       wClass: 'lg',
       mass: 1.0,
@@ -297,7 +299,7 @@
       layer: 'wearable',
       minStep: 3,
       title: 'Plaud NotePin',
-      sub: '対面録音・声紋',
+      sub: t('対面録音・声紋', 'In-person audio and voiceprints'),
       icon: 'assets/icons/plaud.png',
       mass: 1.7,
       home: { x: 735, y: 745 }
@@ -307,7 +309,7 @@
       layer: 'wearable',
       minStep: 3,
       title: 'Muse Charm',
-      sub: 'カメラ・マイク・5G',
+      sub: t('カメラ・マイク・5G', 'Camera, mic, and 5G'),
       icon: 'assets/icons/charm.png',
       mass: 1.7,
       home: { x: 1105, y: 742 }
@@ -317,7 +319,7 @@
       layer: 'wearable',
       minStep: 3,
       title: 'Ray-Ban Meta',
-      sub: '眼鏡カメラ・AI',
+      sub: t('眼鏡カメラ・AI', 'Camera glasses with AI'),
       icon: 'assets/icons/rayban.png',
       mass: 1.7,
       home: { x: 1440, y: 622 }
@@ -328,8 +330,8 @@
       id: 'other-class',
       layer: 'other',
       minStep: 4,
-      title: '今日のクラス4人',
-      sub: 'Slack・共有資料',
+      title: t('今日のクラス4人', 'Four classmates'),
+      sub: t('Slack・共有資料', 'Slack and shared files'),
       mass: 1.3,
       home: { x: 190, y: 114 }
     },
@@ -337,8 +339,8 @@
       id: 'other-lab',
       layer: 'other',
       minStep: 4,
-      title: 'ゼミ仲間・教員',
-      sub: 'Slack・Drive・GH',
+      title: t('ゼミ仲間・教員', 'Lab & faculty'),
+      sub: t('Slack・Drive・GH', 'Slack, Drive, GitHub'),
       mass: 1.3,
       home: { x: 530, y: 78 }
     },
@@ -346,8 +348,8 @@
       id: 'other-friends',
       layer: 'other',
       minStep: 4,
-      title: '友人・家族',
-      sub: '予定・Instagram・DM',
+      title: t('友人・家族', 'Friends and family'),
+      sub: t('予定・Instagram・DM', 'Calendar, Instagram, and DMs'),
       mass: 1.3,
       home: { x: 175, y: 320 }
     },
@@ -355,8 +357,8 @@
       id: 'other-users',
       layer: 'other',
       minStep: 4,
-      title: 'Web上の相手・顧客',
-      sub: 'Chrome・Vercel・DB',
+      title: t('Web上の相手・顧客', 'Online contacts'),
+      sub: t('Chrome・Vercel・DB', 'Chrome, Vercel, DB'),
       mass: 1.3,
       home: { x: 1745, y: 458 }
     },
@@ -364,8 +366,8 @@
       id: 'other-train',
       layer: 'other',
       minStep: 4,
-      title: '電車の乗客',
-      sub: '移動中の周囲映像',
+      title: t('電車の乗客', 'Train passengers'),
+      sub: t('移動中の周囲映像', 'Footage from the commute'),
       mass: 1.3,
       home: { x: 1720, y: 650 }
     },
@@ -373,8 +375,8 @@
       id: 'other-passer',
       layer: 'other',
       minStep: 4,
-      title: '大学のすれ違う人',
-      sub: '視界に映る顔・行動',
+      title: t('大学のすれ違う人', 'Campus passersby'),
+      sub: t('視界に映る顔・行動', 'Faces and actions in view'),
       mass: 1.3,
       home: { x: 1410, y: 814 }
     },
@@ -382,8 +384,8 @@
       id: 'other-talk',
       layer: 'other',
       minStep: 4,
-      title: '目の前で話す友人',
-      sub: '対面会話・声紋',
+      title: t('目の前で話す友人', 'Friend I talk to'),
+      sub: t('対面会話・声紋', 'Conversations and voiceprints'),
       mass: 1.3,
       home: { x: 920, y: 816 }
     },
@@ -391,8 +393,8 @@
       id: 'other-cafe',
       layer: 'other',
       minStep: 4,
-      title: 'カフェの隣席',
-      sub: '拾われる周囲の声',
+      title: t('カフェの隣席', 'Nearby café patrons'),
+      sub: t('拾われる周囲の声', 'Voices picked up nearby'),
       mass: 1.3,
       home: { x: 410, y: 804 }
     }
@@ -1139,7 +1141,7 @@
 
     if (meta.layer === 'wearable') {
       return (
-        '<span class="badge-uninstalled">未導入</span>' +
+        '<span class="badge-uninstalled">' + t('未導入', 'Not connected') + '</span>' +
         '<div class="g-icon-plate">' +
           '<img class="g-node-icon" src="' + escapeHtml(meta.icon) + '" alt="' + escapeHtml(meta.title) + '" draggable="false">' +
         '</div>' +
@@ -1152,7 +1154,7 @@
 
     /* other */
     return (
-      '<span class="badge-noconsent">同意なし</span>' +
+      '<span class="badge-noconsent">' + t('同意なし', 'No consent') + '</span>' +
       '<div class="g-node-title">' + escapeHtml(meta.title) + '</div>' +
       '<div class="g-node-sub">' + escapeHtml(meta.sub) + '</div>'
     );
@@ -1205,16 +1207,16 @@
         meAnchor.className = 'g-anchor g-anchor-me';
         meAnchor.innerHTML =
           '<div class="avatar-me g-me-circle" data-k="node-me" data-id="me">' +
-            '<img src="' + escapeHtml(meta.avatar) + '" alt="前田 守海" draggable="false">' +
+            '<img src="' + escapeHtml(meta.avatar) + t('" alt="前田 守海" draggable="false">', '" alt="Moriumi Maeda" draggable="false">') +
           '</div>';
 
         var labelAnchor = document.createElement('div');
         labelAnchor.className = 'g-anchor g-anchor-melabel';
-        labelAnchor.innerHTML = '<div class="g-me-label" data-k="node-me-label">前田 守海</div>';
+        labelAnchor.innerHTML = '<div class="g-me-label" data-k="node-me-label">' + t('前田 守海', 'Moriumi Maeda') + '</div>';
 
         var allowAnchor = document.createElement('div');
         allowAnchor.className = 'g-anchor g-anchor-allow';
-        allowAnchor.innerHTML = '<div class="badge-allow">✓ 自分では「許可」を押した</div>';
+        allowAnchor.innerHTML = '<div class="badge-allow">' + t('✓ 自分では「許可」を押した', '✓ I clicked Allow') + '</div>';
         allowAnchor.style.display = 'none';
 
         nodesLayer.appendChild(meAnchor);
