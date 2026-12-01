@@ -71,6 +71,7 @@ python3 -m http.server 8890 --bind 127.0.0.1
 - `assets/icons/hermes.png`: NousResearch [`hermes-agent`](https://github.com/NousResearch/hermes-agent) 公式アイコン
 - `assets/icons/wiki.png`: [Obsidian](https://obsidian.md/) 公式ロゴ
 - `assets/icons/slack.png`, `gmail.png`, `calendar.png`, `drive.png`, `github.png`, `moneyforward.png`: 各サービスの公式ブランドロゴ（Wikimedia Commons / GitHub Primer Octicons / 公式アプリアイコンより教育発表での参照用途として引用）
+- `assets/icons/chrome.png`, `spotify.png`, `instagram.png`, `tailscale.png`, `health.png`, `vercel.png`, `cloudflare.png`, `supabase.png`: 各サービスの公式ブランドロゴ（Google Chrome / Spotify / Instagram / Tailscale は Wikimedia Commons、Health Connect は [Android Developers 公式アセット](https://developer.android.com/health-and-fitness/guides/health-connect/design/ui-guidelines)、Vercel は Simple Icons、Cloudflare は [`cloudflare/cloudflare-docs`](https://github.com/cloudflare/cloudflare-docs)、Supabase は [`supabase/supabase`](https://github.com/supabase/supabase) 公式リポジトリより教育発表での参照用途として引用）
 - `assets/icons/plaud.png`: [Plaud 公式ストア](https://jp.plaud.ai/) Plaud NotePin 製品画像
 - `assets/icons/rayban.png`: [Meta Newsroom](https://about.fb.com/news/) Ray-Ban Meta 公式プレス画像
 - `assets/icons/charm.png`: Meta Connect 2026 発表の Muse Charm 製品画像（[GIGAZINE 報道記事](https://gigazine.net/news/20260924-meta-muse-charm/)より参照）

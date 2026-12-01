@@ -1,12 +1,12 @@
 /* ==========================================================================
-   deck.js — 18-Frame Slide Engine, FLIP Morphing & Interactive Workshops
+   deck.js — 17-Frame Slide Engine, Persistent Physics Graph & Workshop
    Global Engineer Week 10 Mid-term Session
    ========================================================================== */
 
 (function (global) {
   'use strict';
 
-  var STORAGE_KEY = 'ge_w10_workshop_state_v1';
+  var STORAGE_KEY = 'ge_w10_workshop_state_v2';
   var FLIP_DURATION = 520;
   var FLIP_EASING = 'cubic-bezier(.22, 1, .36, 1)';
   var LEAVE_DURATION = 160;
@@ -35,6 +35,8 @@
   var curIndex = -1;
   var currentScale = 1;
   var activeDrawerTab = 'note';
+  var activeGraph = null;
+  var activeGraphFrameEl = null;
   var reducedMotionQuery = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   /* ========================================================================
@@ -45,59 +47,23 @@
     {
       id: 'S1',
       num: '01',
-      title: 'Slack 自動巡回',
-      desc: 'ゼミやクラスのSlack発言を、メンバーの1人が個人AIに常時取り込んで記憶・要約する。'
+      title: 'メールの自動巡回',
+      shortTitle: 'メール自動巡回',
+      desc: '友人や就活先とのメールを、自分のパーソナルAIが自動で読み込んで記憶・整理する。'
     },
     {
       id: 'S2',
       num: '02',
-      title: 'メール・DM 自動記憶',
-      desc: '就活先や友人とのGmail・DMのやり取りを、自分のAIの長期記憶へ自動同期する。'
+      title: '電車・キャンパスでのメガネカメラ',
+      shortTitle: '電車・キャンパスのメガネカメラ',
+      desc: '通学電車や大学の構内で、AIメガネを常時かけている（小さなLED点灯のみ）。'
     },
     {
       id: 'S3',
       num: '03',
-      title: 'カフェで録音ウェアラブル',
-      desc: 'カフェで対面する友人が、Plaud NotePin / Muse Charm で会話を録音（個人メモ・非公開限定）。'
-    },
-    {
-      id: 'S4',
-      num: '04',
-      title: '電車・キャンパスで眼鏡カメラ',
-      desc: '通学電車や大学キャンパスで、Ray-Ban Meta を常時着用する（小さなLED点灯のみ）。'
-    },
-    {
-      id: 'S5',
-      num: '05',
-      title: '障害・生活支援の常時AI',
-      desc: '視覚・聴覚・記憶の障害支援のため、本人が常時カメラ・録音AIを生活で使用する。'
-    }
-  ];
-
-  var LEVERS = [
-    {
-      id: 'L1',
-      num: '01',
-      title: '見える合図',
-      desc: 'Slackの「AI接続中」バッジ強制表示やシャッター音型の物理通知で、記録を不可視にしない。'
-    },
-    {
-      id: 'L2',
-      num: '02',
-      title: 'ローカル最小化',
-      desc: 'クラウドへ送る前に、他人の声・名前・私的発言を端末側で自動マスク・破棄する。'
-    },
-    {
-      id: 'L3',
-      num: '03',
-      title: '第三者の拒否権',
-      desc: '「俺の発言・顔はAI記憶に入れない」と周囲の他人が宣言・削除要求できる仕組み。'
-    },
-    {
-      id: 'L4',
-      num: '04',
-      title: '法・組織ルール',
-      desc: '大学・職場ルールの明文化や、EU型の製品設計レベルでの事前規制・責任配分。'
+      title: '恋人とのデートで録音・メガネカメラ',
+      shortTitle: '恋人とのデートで録音・メガネカメラ',
+      desc: '恋人とのデートの会話や風景を、録音ウェアラブルやAIメガネで自分のAIに残す（非公開メモ限定）。'
     }
   ];
 
@@ -106,15 +72,9 @@
     SCENARIOS.forEach(function (s) {
       votes[s.id] = { ok: 0, cond: 0, ng: 0 };
     });
-    var levers = {};
-    LEVERS.forEach(function (l) {
-      levers[l.id] = 0;
-    });
     return {
       votes: votes,
-      focusScenario: null,
-      levers: levers,
-      ideas: []
+      focusScenario: null
     };
   }
 
@@ -137,17 +97,8 @@
         });
       }
       if (parsed && typeof parsed.focusScenario === 'string') {
-        base.focusScenario = parsed.focusScenario;
-      }
-      if (parsed && parsed.levers) {
-        LEVERS.forEach(function (l) {
-          base.levers[l.id] = Math.max(0, Number(parsed.levers[l.id]) || 0);
-        });
-      }
-      if (parsed && Array.isArray(parsed.ideas)) {
-        base.ideas = parsed.ideas.filter(function (x) {
-          return typeof x === 'string' && x.trim().length > 0;
-        }).slice(0, 12);
+        var valid = SCENARIOS.some(function (s) { return s.id === parsed.focusScenario; });
+        base.focusScenario = valid ? parsed.focusScenario : null;
       }
     } catch (_) {
       /* Ignore storage restrictions */
@@ -228,21 +179,19 @@
     var data = getDeckData();
     if (!data || !data.notes) return null;
     var notes = data.notes;
-    var frameNum = idx + 1;
+    var spec = FRAMES[idx];
+    var frameNum = (spec && spec.noteFrame) || (idx + 1);
     var padded = String(frameNum).padStart(2, '0');
 
     if (Array.isArray(notes)) {
-      if (notes[idx] && (notes[idx].frame == null || Number(notes[idx].frame) === frameNum)) {
-        return notes[idx];
-      }
       for (var i = 0; i < notes.length; i++) {
         if (notes[i] && Number(notes[i].frame) === frameNum) return notes[i];
       }
-      return notes[idx] || null;
+      return notes[frameNum - 1] || notes[idx] || null;
     }
 
     if (typeof notes === 'object') {
-      return notes[idx] || notes[frameNum] || notes[padded] || notes['f' + padded] || notes['frame' + frameNum] || null;
+      return notes[frameNum] || notes[padded] || notes['f' + padded] || notes['frame' + frameNum] || notes[idx] || null;
     }
     return null;
   }
@@ -288,7 +237,7 @@
       num: '02',
       phase: '導入',
       phaseCls: 'p-intro',
-      title: '最初に白状します。',
+      title: 'できるなら、自分のAIに生活のすべてを渡したい',
       render: function () {
         return (
           '<div class="frame-center f02-wrap">' +
@@ -297,9 +246,8 @@
                 '<img src="assets/mori-icon.jpg" alt="前田 守海">' +
               '</div>' +
             '</div>' +
-            '<p class="f02-lead" data-in="rise" data-delay="110">最初に白状します。</p>' +
-            '<h1 class="f02-main" data-in="rise" data-delay="190">' +
-              '自分のAIに、<span class="hl hl-b">生活のすべて</span>を渡したい。' +
+            '<h1 class="f02-main" data-in="rise" data-delay="120">' +
+              'できるなら、<br>自分のAIに <span class="hl hl-b">生活のすべて</span> を渡したい' +
             '</h1>' +
           '</div>'
         );
@@ -312,10 +260,9 @@
       num: '03',
       phase: '構造 1',
       phaseCls: 'p-network',
+      graphStep: 1,
       title: '常駐AIエージェント層',
-      render: function () {
-        return global.NetworkGraph.renderStep(1);
-      }
+      render: function () { return ''; }
     },
 
     /* Frame 04 — Network Step 2: Digital Context Layer */
@@ -324,10 +271,9 @@
       num: '04',
       phase: '構造 2',
       phaseCls: 'p-network',
+      graphStep: 2,
       title: 'デジタル全連携',
-      render: function () {
-        return global.NetworkGraph.renderStep(2);
-      }
+      render: function () { return ''; }
     },
 
     /* Frame 05 — Network Step 3: Physical Wearables */
@@ -336,10 +282,9 @@
       num: '05',
       phase: '構造 3',
       phaseCls: 'p-network',
+      graphStep: 3,
       title: '物理ウェアラブル層',
-      render: function () {
-        return global.NetworkGraph.renderStep(3);
-      }
+      render: function () { return ''; }
     },
 
     /* Frame 06 — Network Step 4: Red Inversion (Unconsented Others) */
@@ -349,10 +294,9 @@
       phase: '反転',
       phaseCls: 'p-warn',
       isWarn: true,
+      graphStep: 4,
       title: '同意していない他人',
-      render: function () {
-        return global.NetworkGraph.renderStep(4);
-      }
+      render: function () { return ''; }
     },
 
     /* Frame 07 — Structural Shift */
@@ -361,13 +305,13 @@
       num: '07',
       phase: '本質',
       phaseCls: 'p-warn',
-      title: '「個人データ」は個人だけのものじゃない',
+      title: '「個人データ」はもう個人だけのものじゃない',
       render: function () {
         return (
           '<div class="frame-pad f07-pad">' +
             '<div class="f07-inner">' +
               '<h1 class="f07-headline" data-in="rise" data-delay="80">' +
-                '「個人データ」は、<br>もう個人だけのものじゃない。' +
+                '「個人データ」は<br>もう個人だけのものじゃない。' +
               '</h1>' +
               '<div class="f07-contrast">' +
                 '<div class="f07-row" data-in="rise" data-delay="180">' +
@@ -391,12 +335,12 @@
       num: '08',
       phase: '問い',
       phaseCls: 'p-global',
-      title: 'ルールは誰が決めて、誰が止められる？',
+      title: 'ルールは誰が決めて誰が止められる？',
       render: function () {
         return (
           '<div class="frame-center">' +
             '<h1 class="f08-q" data-in="rise" data-delay="100">' +
-              'ルールは誰が決めて、<br>' +
+              'ルールは誰が決めて<br>' +
               '<span class="ul-w">誰が止められる？</span>' +
             '</h1>' +
           '</div>'
@@ -424,21 +368,21 @@
             '<div class="reg-grid-2">' +
               '<section class="reg-col" data-in="rise" data-delay="140">' +
                 '<div class="reg-num tone-b">01</div>' +
-                '<h2 class="reg-col-title">規約で同意責任を<span class="hl hl-b">ユーザー個人へ丸投げ</span></h2>' +
-                '<p class="reg-body">Plaud などの利用規約は、「周囲の同意取得や各地域の録音法遵守はユーザー本人の責任」と明記している。</p>' +
-                '<p class="reg-body">メーカーはハードとAI体験を急展開し、現場の摩擦と法的リスクは装着者個人が背負う構図。</p>' +
+                '<h2 class="reg-col-title">規約で責任は<span class="hl hl-b">「使う本人」に丸投げ</span></h2>' +
+                '<p class="reg-body">「録音の許可を相手から取るのは使う本人の責任」と規約に明記。</p>' +
+                '<p class="reg-body">メーカーは便利な道具を先に広げ、現場のトラブルは個人の自己責任になる。</p>' +
                 '<div class="reg-ref">Plaud 利用規約・ウェアラブル各社規約</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="240">' +
                 '<div class="reg-num tone-b">02</div>' +
-                '<h2 class="reg-col-title">連邦は一方同意、でも<span class="hl hl-w">本拠地は全当事者同意</span></h2>' +
-                '<p class="reg-body">連邦法および35以上の州は「一方当事者同意」で自分の会話を録音できる。</p>' +
-                '<p class="reg-body">一方、Meta や OpenAI が拠点を置くカリフォルニア州やイリノイ州など約11〜13州は<strong>全当事者同意</strong>が必須。声紋もイリノイ州 <strong>BIPA</strong> の厳格規制対象。</p>' +
+                '<h2 class="reg-col-title">州によって<span class="hl hl-w">「OK」と「違法」</span>が真逆</h2>' +
+                '<p class="reg-body">35以上の州では「自分が会話に入っていれば無断録音OK」。</p>' +
+                '<p class="reg-body">でも OpenAI や Meta のあるカリフォルニア州など約11〜13州では<strong>「全員の同意がないと違法」</strong>。声の特徴（声紋）も州法（<strong>BIPA</strong>）で厳しく規制される。</p>' +
                 '<div class="reg-ref">米国連邦法 18 U.S.C. &sect; 2511 / CA州刑法632条 / IL州 BIPA</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="320">' +
-              '<span>背景：イノベーションを止めず、問題が起きたら州法・集団訴訟で事後争う構造。</span>' +
+              '<span>背景：新しい技術を先に広め、問題が起きたら州法や裁判で後から決着をつける文化。</span>' +
             '</footer>' +
           '</div>'
         );
@@ -465,25 +409,25 @@
             '<div class="reg-grid-3">' +
               '<section class="reg-col" data-in="rise" data-delay="130">' +
                 '<div class="reg-num tone-a">01</div>' +
-                '<h2 class="reg-col-title">公共空間での法的根拠がほぼ無い</h2>' +
-                '<p class="reg-body">ハンブルクデータ保護庁（HmbBfDI）は、公共空間での Ray-Ban Meta 日常利用について、GDPR 上の正当な法的根拠を満たすのは極めて困難と評価。</p>' +
+                '<h2 class="reg-col-title">街中での日常撮影は原則アウト</h2>' +
+                '<p class="reg-body">ドイツのデータ保護当局（HmbBfDI・2026年9月）は、公共の場で Ray-Ban Meta を普段使いする正当な理由は「ほぼ無い」と判断した。</p>' +
                 '<div class="reg-ref">GDPR 第6条（処理の適法性）</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="210">' +
                 '<div class="reg-num tone-a">02</div>' +
-                '<h2 class="reg-col-title">クラウドAI処理で<br><span class="hl hl-w">家庭内例外が消滅</span></h2>' +
-                '<p class="reg-body">私的な撮影であっても、クラウドAIへ送信・処理したりSNS等へ公開した時点で、GDPR の家庭内例外から外れる。</p>' +
+                '<h2 class="reg-col-title">クラウドAIに送ると<br><span class="hl hl-w">「私的メモ」扱いにならない</span></h2>' +
+                '<p class="reg-body">家族や親しい友人だけの個人利用は規制が緩いが、他人が映ったデータをクラウドAIに送ったりSNSに出した瞬間に、その例外は消える。</p>' +
                 '<div class="reg-ref">GDPR 第2条2項(c)（家庭内例外の限界）</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="290">' +
                 '<div class="reg-num tone-a">03</div>' +
-                '<h2 class="reg-col-title">小LEDは不十分、<br>装着者も <span class="hl hl-a">データ管理者</span></h2>' +
-                '<p class="reg-body">眼鏡の小さな録画LEDは日光下で周囲から視認しにくく透明性要件を満たさない。装着する個人自身が GDPR 上のデータ管理者責任を負い得る。</p>' +
+                '<h2 class="reg-col-title">光るLEDだけでは不十分・<br><span class="hl hl-a">かける本人にも責任</span></h2>' +
+                '<p class="reg-body">眼鏡の小さなLEDランプは昼間だと気づかれない。EUではメーカーだけでなく、<strong>眼鏡をかけている個人自身にもデータ管理の責任</strong>がかかる。</p>' +
                 '<div class="reg-ref">HmbBfDI チェックリスト（2026年11月）</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="350">' +
-              '<span>背景：データ保護を基本的人権と位置づけ、普及より先に透明性と権利保護を求める構造。</span>' +
+              '<span>背景：監視社会の歴史から、便利さより先に市民の権利を守るルールを置く文化。</span>' +
             '</footer>' +
           '</div>'
         );
@@ -510,21 +454,21 @@
             '<div class="reg-grid-2">' +
               '<section class="reg-col" data-in="rise" data-delay="140">' +
                 '<div class="reg-num tone-p">01</div>' +
-                '<h2 class="reg-col-title">個人情報保護法は主に<span class="hl hl-p">「事業者」</span>が対象</h2>' +
-                '<p class="reg-body">日本の個人情報保護法（APPI）は「事業の用に供する個人情報取扱事業者」が主な規制対象。個人が私的にAIへ他人の会話やチャットを取り込む行為には直接の規制が届きにくい。</p>' +
-                '<p class="reg-body">会話当事者による秘密録音も直ちに刑事違法とはならず、問題化しても肖像権・プライバシー侵害として事後の民事判断に委ねられがち。</p>' +
+                '<h2 class="reg-col-title">個人情報保護法は<span class="hl hl-p">「会社・お店」向け</span></h2>' +
+                '<p class="reg-body">日本の個人情報保護法（APPI）が主に縛るのは会社などの事業者。個人が自分のAIに友人との会話やSlackを取り込む行為は、<strong>法律のすき間（グレーゾーン）</strong>になっている。</p>' +
+                '<p class="reg-body">当事者間の秘密録音もそれだけで即犯罪にはなりにくく、後から民事トラブルになる構造。</p>' +
                 '<div class="reg-ref">個人情報保護法（APPI） / 民事プライバシー判例</div>' +
               '</section>' +
               '<section class="reg-col" data-in="rise" data-delay="240">' +
                 '<div class="reg-num tone-p">02</div>' +
-                '<h2 class="reg-col-title">強い社会的規範が<span class="hl hl-w">「見えない記録」に空振り</span></h2>' +
-                '<p class="reg-body">日本には、スマホの強制シャッター音に象徴される強い社会的ブレーキ（「空気」・マナー・周囲の目）が存在する。</p>' +
-                '<p class="reg-body">しかし <strong>Slack の裏側での自動巡回</strong> や、<strong>眼鏡・キーホルダー型AI</strong> のように音も視線も出ない記録の前では、その抑止力がまるごと機能しない。</p>' +
+                '<h2 class="reg-col-title">日本お得意の「空気」が<br><span class="hl hl-w">見えない記録に効かない</span></h2>' +
+                '<p class="reg-body">スマホのシャッター音や「電車でカメラを向けない」など、日本は強いマナーがブレーキ役だった。</p>' +
+                '<p class="reg-body">でも <strong>Slack の裏側の自動巡回や眼鏡・キーホルダー型AI</strong> には音も視線もないので、そのブレーキが空振りする。</p>' +
                 '<div class="reg-ref">強制シャッター音規範 vs. 見えない記録</div>' +
               '</section>' +
             '</div>' +
             '<footer class="reg-foot" data-in="fade" data-delay="320">' +
-              '<span>背景：法規制の隙間を「周囲に配慮する空気」が埋めてきたが、常駐AIは空気をすり抜ける。</span>' +
+              '<span>背景：法律のすき間を「周囲への気遣い」で埋めてきたが、外から見えない常駐AIには通じない。</span>' +
             '</footer>' +
           '</div>'
         );
@@ -652,21 +596,21 @@
               '</div>' +
             '</div>' +
             '<div class="f14-flow" data-in="fade" data-delay="440">' +
-              '前半：5つのリアル場面で投票（10分） &rarr; 後半：エンジニアとして1つ歯止めを足す（4分）' +
+              '3つの場面で投票して議論しよう' +
             '</div>' +
           '</div>'
         );
       }
     },
 
-    /* Frame 15 — Interactive Voting Board (5 Real Scenarios) */
+    /* Frame 15 — Interactive Voting Board (3 Real Scenarios) */
     {
       id: 'f15',
       num: '15',
       phase: '投票',
       phaseCls: 'p-workshop',
       interactive: true,
-      title: '5つのリアル場面',
+      title: '3つのリアル場面',
       render: function () {
         var cardsHtml = SCENARIOS.map(function (s, idx) {
           var v = wsState.votes[s.id];
@@ -677,7 +621,7 @@
           var focused = wsState.focusScenario === s.id;
 
           return (
-            '<article class="s-card' + (focused ? ' is-focused' : '') + '" data-slot="' + idx + '" data-sid="' + s.id + '" data-in="rise" data-delay="' + (60 + idx * 55) + '">' +
+            '<article class="s-card' + (focused ? ' is-focused' : '') + '" data-slot="' + idx + '" data-sid="' + s.id + '" data-in="rise" data-delay="' + (60 + idx * 65) + '">' +
               '<div class="s-card-head" data-action="focus" data-sid="' + s.id + '" title="クリックで議論中フォーカス切替">' +
                 '<div class="s-meta">' +
                   '<span class="s-id">' + s.num + '</span>' +
@@ -714,7 +658,7 @@
         return (
           '<div class="ws-pad">' +
             '<header class="ws-head">' +
-              '<h1 class="ws-title">5つのリアル場面 &mdash; あなたの「線」はどこ？</h1>' +
+              '<h1 class="ws-title">3つのリアル場面 &mdash; あなたの「線」はどこ？</h1>' +
               '<div class="ws-tools">' +
                 '<span class="ws-hint">左クリック +1 · 右クリック / Shift -1 · カード上部でフォーカス</span>' +
                 '<button type="button" class="ws-reset-btn" data-action="reset-votes">全リセット</button>' +
@@ -731,92 +675,52 @@
       }
     },
 
-    /* Frame 16 — Interactive Design Board (4 Engineering Levers + Live Memo) */
+    /* Frame 16 — Live Vote Summary + Reflection (2 Questions) */
     {
       id: 'f16',
       num: '16',
-      phase: '設計',
-      phaseCls: 'p-workshop',
-      interactive: true,
-      title: 'エンジニアとして足す1つの歯止め',
+      phase: '振り返り',
+      phaseCls: 'p-closing',
+      title: '投票結果 ＆ 2つの問い',
       render: function () {
-        var maxCount = 0;
-        var sumCount = 0;
-        LEVERS.forEach(function (l) {
-          var c = wsState.levers[l.id] || 0;
-          sumCount += c;
-          if (c > maxCount) maxCount = c;
-        });
-
-        var cardsHtml = LEVERS.map(function (l, idx) {
-          var c = wsState.levers[l.id] || 0;
-          var pct = sumCount > 0 ? (c / sumCount * 100) : 0;
-          var isLeader = maxCount > 0 && c === maxCount;
+        var summaryHtml = SCENARIOS.map(function (s) {
+          var v = wsState.votes[s.id] || { ok: 0, cond: 0, ng: 0 };
+          var total = v.ok + v.cond + v.ng;
+          var pOk = total ? (v.ok / total * 100) : 0;
+          var pCond = total ? (v.cond / total * 100) : 0;
+          var pNg = total ? (v.ng / total * 100) : 0;
           return (
-            '<button type="button" class="d-card' + (isLeader ? ' is-leader' : '') + '" data-action="lever" data-lid="' + l.id + '" data-in="rise" data-delay="' + (60 + idx * 60) + '" title="左クリック +1 / 右クリックまたはShift+クリック -1">' +
-              '<div class="d-top">' +
-                '<div>' +
-                  '<div class="d-num">' + l.num + '</div>' +
-                  '<h2 class="d-title">' + escapeHtml(l.title) + '</h2>' +
-                  '<p class="d-desc">' + escapeHtml(l.desc) + '</p>' +
-                '</div>' +
-                '<div class="d-count-pill">' + c + '</div>' +
+            '<div class="f16-sum-card">' +
+              '<div class="f16-sum-top">' +
+                '<span class="f16-sum-num">' + s.num + '</span>' +
+                '<span class="f16-sum-title">' + escapeHtml(s.shortTitle || s.title) + '</span>' +
               '</div>' +
-              '<div class="d-bar-track">' +
-                '<div class="d-bar-fill" style="width:' + pct.toFixed(1) + '%"></div>' +
+              '<div class="f16-sum-counts">' +
+                '<span class="f16-c is-ok">○ <strong>' + v.ok + '</strong></span>' +
+                '<span class="f16-c is-cond">△ <strong>' + v.cond + '</strong></span>' +
+                '<span class="f16-c is-ng">× <strong>' + v.ng + '</strong></span>' +
+                '<span class="f16-c-total">計 ' + total + '</span>' +
               '</div>' +
-            '</button>'
+              '<div class="f16-sum-bar" aria-label="投票比率">' +
+                '<div class="s-seg seg-ok" style="width:' + pOk.toFixed(1) + '%"></div>' +
+                '<div class="s-seg seg-cond" style="width:' + pCond.toFixed(1) + '%"></div>' +
+                '<div class="s-seg seg-ng" style="width:' + pNg.toFixed(1) + '%"></div>' +
+              '</div>' +
+            '</div>'
           );
         }).join('');
 
-        var chipsHtml = wsState.ideas.length
-          ? wsState.ideas.map(function (txt, idx) {
-              return (
-                '<button type="button" class="idea-chip" data-action="remove-idea" data-iidx="' + idx + '" title="クリックで削除">' +
-                  '<span>' + escapeHtml(txt) + '</span><span aria-hidden="true">✕</span>' +
-                '</button>'
-              );
-            }).join('')
-          : '<span class="idea-empty">クラスで出た追加アイデアや条件をここに記録できます</span>';
-
         return (
-          '<div class="ws-pad">' +
-            '<header class="ws-head">' +
-              '<h1 class="ws-title">エンジニアとして「1つだけ」歯止めを足すなら？</h1>' +
-              '<div class="ws-tools">' +
-                '<span class="ws-hint">カードクリックで投票 +1（右クリック / Shift -1）</span>' +
-                '<button type="button" class="ws-reset-btn" data-action="reset-levers">リセット</button>' +
+          '<div class="f16-wrap">' +
+            '<section class="f16-summary" data-in="rise" data-delay="60">' +
+              '<div class="f16-sum-head">' +
+                '<span class="f16-sum-pill">投票結果</span>' +
+                '<span class="f16-sum-sub">今日のクラスの「境界線」</span>' +
               '</div>' +
-            '</header>' +
-            '<div class="d-grid">' + cardsHtml + '</div>' +
-            '<div class="idea-bar">' +
-              '<form class="idea-form" data-action="idea-form">' +
-                '<span class="idea-label">議論メモ</span>' +
-                '<input type="text" class="idea-input" maxlength="80" placeholder="クラスのアイデア・条件を1行メモ（Enterで追加）..." aria-label="クラスの議論メモ">' +
-                '<button type="submit" class="idea-add-btn">追加</button>' +
-              '</form>' +
-              '<div class="idea-chips">' + chipsHtml + '</div>' +
-            '</div>' +
-          '</div>'
-        );
-      },
-      mount: function (frameEl) {
-        bindDesignBoard(frameEl);
-      }
-    },
-
-    /* Frame 17 — Reflection */
-    {
-      id: 'f17',
-      num: '17',
-      phase: '振り返り',
-      phaseCls: 'p-closing',
-      title: '2つの問い',
-      render: function () {
-        return (
-          '<div class="f17-wrap">' +
-            '<div class="f17-questions">' +
-              '<div class="f17-item" data-in="rise" data-delay="100">' +
+              '<div class="f16-sum-grid">' + summaryHtml + '</div>' +
+            '</section>' +
+            '<div class="f16-questions">' +
+              '<div class="f17-item" data-in="rise" data-delay="140">' +
                 '<div class="f17-num">01</div>' +
                 '<h2 class="f17-q">30分前と比べて、自分の「境界線」は動いた？</h2>' +
               '</div>' +
@@ -830,10 +734,10 @@
       }
     },
 
-    /* Frame 18 — Closing & Verified Primary Sources */
+    /* Frame 17 — Closing & Verified Primary Sources */
     {
-      id: 'f18',
-      num: '18',
+      id: 'f17',
+      num: '17',
       phase: '結び',
       phaseCls: 'p-closing',
       title: '結び ＆ 一次資料・出典一覧',
@@ -984,116 +888,6 @@
     }
   }
 
-  function bindDesignBoard(frameEl) {
-    function updateLeversUI() {
-      var maxCount = 0;
-      var sumCount = 0;
-      LEVERS.forEach(function (l) {
-        var c = wsState.levers[l.id] || 0;
-        sumCount += c;
-        if (c > maxCount) maxCount = c;
-      });
-      frameEl.querySelectorAll('[data-action="lever"]').forEach(function (card) {
-        var lid = card.getAttribute('data-lid');
-        var c = wsState.levers[lid] || 0;
-        var pct = sumCount > 0 ? (c / sumCount * 100) : 0;
-        card.classList.toggle('is-leader', maxCount > 0 && c === maxCount);
-        var pill = card.querySelector('.d-count-pill');
-        if (pill) pill.textContent = c;
-        var fill = card.querySelector('.d-bar-fill');
-        if (fill) fill.style.width = pct.toFixed(1) + '%';
-      });
-    }
-
-    function renderIdeasUI() {
-      var box = frameEl.querySelector('.idea-chips');
-      if (!box) return;
-      if (!wsState.ideas.length) {
-        box.innerHTML = '<span class="idea-empty">クラスで出た追加アイデアや条件をここに記録できます</span>';
-        return;
-      }
-      box.innerHTML = wsState.ideas.map(function (txt, idx) {
-        return (
-          '<button type="button" class="idea-chip" data-action="remove-idea" data-iidx="' + idx + '" title="クリックで削除">' +
-            '<span>' + escapeHtml(txt) + '</span><span aria-hidden="true">✕</span>' +
-          '</button>'
-        );
-      }).join('');
-
-      box.querySelectorAll('[data-action="remove-idea"]').forEach(function (chip) {
-        chip.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var i = Number(chip.getAttribute('data-iidx'));
-          if (!isNaN(i)) {
-            wsState.ideas.splice(i, 1);
-            saveWorkshopState();
-            renderIdeasUI();
-          }
-        });
-      });
-    }
-
-    frameEl.querySelectorAll('[data-action="lever"]').forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var lid = card.getAttribute('data-lid');
-        var delta = e.shiftKey ? -1 : 1;
-        wsState.levers[lid] = Math.max(0, (wsState.levers[lid] || 0) + delta);
-        saveWorkshopState();
-        updateLeversUI();
-      });
-      card.addEventListener('contextmenu', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var lid = card.getAttribute('data-lid');
-        wsState.levers[lid] = Math.max(0, (wsState.levers[lid] || 0) - 1);
-        saveWorkshopState();
-        updateLeversUI();
-      });
-    });
-
-    var resetBtn = frameEl.querySelector('[data-action="reset-levers"]');
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        LEVERS.forEach(function (l) { wsState.levers[l.id] = 0; });
-        wsState.ideas = [];
-        saveWorkshopState();
-        updateLeversUI();
-        renderIdeasUI();
-      });
-    }
-
-    var form = frameEl.querySelector('[data-action="idea-form"]');
-    var input = frameEl.querySelector('.idea-input');
-    if (input) {
-      input.addEventListener('click', function (e) { e.stopPropagation(); });
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          input.blur();
-          e.stopPropagation();
-          return;
-        }
-        e.stopPropagation();
-      });
-    }
-    if (form && input) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var text = input.value.trim();
-        if (!text) return;
-        wsState.ideas.push(text);
-        if (wsState.ideas.length > 10) wsState.ideas.shift();
-        input.value = '';
-        saveWorkshopState();
-        renderIdeasUI();
-      });
-    }
-
-    renderIdeasUI();
-  }
-
   /* ========================================================================
      1920 x 1080 Stage Fitting
      ======================================================================== */
@@ -1173,6 +967,28 @@
     var target = Math.max(0, Math.min(FRAMES.length - 1, nextIndex));
     if (target === curIndex && !opts.force) return;
 
+    var reduced = isReducedMotion() || Boolean(opts.instant);
+    var prevSpec = curIndex >= 0 ? FRAMES[curIndex] : null;
+    var frameSpec = FRAMES[target];
+
+    /* Persistent live physics graph stage across Frames 03–06 (Steps 1–4):
+       never destroy DOM or FLIP-warp nodes — evolve coordinates continuously */
+    if (prevSpec && prevSpec.graphStep && frameSpec.graphStep && activeGraph && activeGraphFrameEl && activeGraphFrameEl.parentNode === stageEl) {
+      activeGraphFrameEl.setAttribute('data-frame', frameSpec.id);
+      activeGraphFrameEl.setAttribute('aria-label', 'Frame ' + frameSpec.num + ': ' + frameSpec.title);
+      activeGraph.transitionTo(frameSpec.graphStep, { animate: !reduced });
+
+      curIndex = target;
+      updateChrome();
+      if (drawerEl.classList.contains('is-open')) {
+        renderDrawer();
+      }
+      if (overviewEl.classList.contains('is-open')) {
+        renderOverview();
+      }
+      return;
+    }
+
     /* Clean up any previously fading frames immediately */
     stageEl.querySelectorAll('.frame.frame-leaving').forEach(function (el) {
       el.remove();
@@ -1180,20 +996,36 @@
 
     var oldFrame = stageEl.querySelector('.frame:not(.frame-leaving)');
     var oldSnap = snapshotKeys(oldFrame);
-    var reduced = isReducedMotion() || Boolean(opts.instant);
 
-    var frameSpec = FRAMES[target];
+    /* Tear down previous persistent graph loop if leaving graph sequence */
+    if (activeGraph) {
+      activeGraph.destroy();
+      activeGraph = null;
+      activeGraphFrameEl = null;
+    }
+
     var newFrame = document.createElement('section');
     newFrame.className = 'frame';
     newFrame.setAttribute('data-frame', frameSpec.id);
     newFrame.setAttribute('aria-label', 'Frame ' + frameSpec.num + ': ' + frameSpec.title);
-    newFrame.innerHTML = frameSpec.render();
 
-    if (typeof frameSpec.mount === 'function') {
-      frameSpec.mount(newFrame);
+    if (frameSpec.graphStep && global.NetworkGraph && typeof global.NetworkGraph.mount === 'function') {
+      stageEl.appendChild(newFrame);
+      /* Animate outward emergence when entering Step 1 forward (e.g., Frame 02 -> 03);
+         settle synchronously when jumping directly by hash or returning from Frame 07 */
+      var animateEnter = !reduced && frameSpec.graphStep === 1 && curIndex >= 0 && curIndex < target;
+      activeGraph = global.NetworkGraph.mount(newFrame, frameSpec.graphStep, {
+        animate: animateEnter,
+        spawnFromParents: animateEnter
+      });
+      activeGraphFrameEl = newFrame;
+    } else {
+      newFrame.innerHTML = frameSpec.render();
+      if (typeof frameSpec.mount === 'function') {
+        frameSpec.mount(newFrame);
+      }
+      stageEl.appendChild(newFrame);
     }
-
-    stageEl.appendChild(newFrame);
 
     /* Measure & animate matching [data-k] elements via FLIP */
     var matchedKeys = new Set();
@@ -1708,7 +1540,7 @@
     if (e.touches.length !== 1) return;
     var t = e.target;
     touchBlocked = Boolean(
-      (t && t.closest && t.closest('button, a, input, textarea, #notes-drawer, #overview, #hud'))
+      (t && t.closest && t.closest('button, a, input, textarea, #notes-drawer, #overview, #hud, .g-node, .g-me-circle'))
     );
     touchStartX = e.touches[0].clientX;
     touchStartY = e.touches[0].clientY;
@@ -1747,6 +1579,11 @@
     var params = new URLSearchParams(global.location.search || '');
     if (params.has('clean')) {
       document.body.classList.add('clean-mode');
+    }
+
+    var ovTitle = overviewEl ? overviewEl.querySelector('.overview-title') : null;
+    if (ovTitle) {
+      ovTitle.textContent = '全' + FRAMES.length + 'フレーム一覧';
     }
 
     fitStage();
